@@ -1,0 +1,252 @@
+[
+  {
+    "id": "reg-01",
+    "archetype": "regulated_enterprise",
+    "title": "EU Banking KYC Research & Approval Agent",
+    "prompt": "We are a regulated European bank (1,200 employees, 6-person Python platform team) deploying on private AWS VPC. We need an AI agent framework for KYC document verification that queries internal PostgreSQL, searches sanction lists via REST APIs, and enforces mandatory human compliance approval with full audit logging and GDPR data residency.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "AWS", "PostgreSQL", "human", "audit", "GDPR"],
+    "reference_notes": "Should prioritize deterministic state machines, durable HITL checkpoints, self-hostable observability, and enterprise governance."
+  },
+  {
+    "id": "reg-02",
+    "archetype": "regulated_enterprise",
+    "title": "Air-Gapped Defense Document Analyst",
+    "prompt": "We are a defense contractor running strictly air-gapped on-premises Kubernetes clusters with vLLM hosting open-weights models. Our 4-person Python/Go team needs an agentic RAG framework to search 200k internal PDF technical manuals with zero external SaaS dependencies, strict source citation, and deterministic replay.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["air-gapped", "Kubernetes", "vLLM", "PDF", "citation", "replay"],
+    "reference_notes": "Must penalize SaaS-only or cloud-locked frameworks; emphasize open-source self-hostable orchestration and strong RAG/citation support."
+  },
+  {
+    "id": "reg-03",
+    "archetype": "regulated_enterprise",
+    "title": "Insurance Claims Triage with SOC2 & Auditability",
+    "prompt": "Mid-sized US property insurance carrier (5-person Python backend team on Azure). We want an agent framework for claims triage that ingests policy PDFs and adjuster notes from Azure Blob + SQL Server, checks coverage rules, and requires supervisor sign-off before payouts. SOC2 auditability and predictable latency under 15s are mandatory.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "Azure", "SQL", "supervisor", "SOC2"],
+    "reference_notes": "Should address Azure ecosystem fit, structured workflow control, HITL approval, and audit logging."
+  },
+  {
+    "id": "reg-04",
+    "archetype": "regulated_enterprise",
+    "title": "Pharma Regulatory Submission QA Agent",
+    "prompt": "Global biotech company (8-person data engineering team using Python, Databricks, and AWS). We need a framework to build a regulatory QA agent over FDA guidance documents and internal clinical trial protocols. Every generated answer must cite exact document sections with near-zero hallucination tolerance and versioned evaluation.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "Databricks", "AWS", "FDA", "citation"],
+    "reference_notes": "Strong emphasis on RAG indexing/parsing quality, citation verification, and evaluation workflows."
+  },
+  {
+    "id": "reg-05",
+    "archetype": "regulated_enterprise",
+    "title": "Legal Contract Redlining & Approval Workflow",
+    "prompt": "Enterprise legal-tech SaaS (10-person Python/FastAPI team on GCP) building a contract review agent that compares incoming MSAs against our playbook in PostgreSQL/pgvector, proposes redlines, and pauses for general counsel review before sending edits. Needs tenant isolation and per-step traces.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "GCP", "pgvector", "review", "trace"],
+    "reference_notes": "Should weigh stateful pause/resume, multi-tenant isolation, and observability."
+  },
+  {
+    "id": "startup-01",
+    "archetype": "lean_startup",
+    "title": "Seed-Stage SaaS Support Copilot",
+    "prompt": "We are a 3-engineer seed startup (all TypeScript/Next.js on Vercel + Supabase/pgvector) building a customer support copilot that answers product doc questions and creates Linear tickets. We need to ship an MVP in 2 weeks with minimal ops overhead and low token costs.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["TypeScript", "Vercel", "Supabase", "Linear", "2 weeks"],
+    "reference_notes": "TypeScript-first frameworks (e.g., Vercel AI SDK, Mastra, LangGraph.js) should score much higher than Python-only frameworks."
+  },
+  {
+    "id": "startup-02",
+    "archetype": "lean_startup",
+    "title": "Solo Founder Coding & PR Review Bot",
+    "prompt": "Solo founder building a GitHub PR review and codebase Q&A agent in Python on Fly.io with SQLite. Needs to read repo diffs via GitHub API, run static checks, and post inline review comments. Budget is under $300/month and simplicity is top priority.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "GitHub", "SQLite", "simplicity"],
+    "reference_notes": "Should avoid over-engineered enterprise orchestrators; lightweight SDKs (PydanticAI, OpenAI Agents SDK, lightweight LangGraph) fit best."
+  },
+  {
+    "id": "startup-03",
+    "archetype": "lean_startup",
+    "title": "B2B Sales Lead Enrichment Agent",
+    "prompt": "Series A sales-tech startup (4 Python engineers on AWS Lambda + DynamoDB) building a lead research agent that scrapes company websites, queries HubSpot CRM, and drafts personalized outreach emails. Needs fast parallel execution and easy unit testing.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "AWS", "HubSpot", "parallel", "testing"],
+    "reference_notes": "Should consider serverless/stateless compatibility, typed tool calling, and parallel fan-out."
+  },
+  {
+    "id": "startup-04",
+    "archetype": "lean_startup",
+    "title": "EdTech Personalized Tutoring Assistant",
+    "prompt": "Early-stage EdTech team (2 Python + 2 React engineers on GCP Cloud Run + Firestore) building an interactive math/science tutor that retrieves curriculum exercises and tracks student mastery across sessions. Latency must stay under 3 seconds per turn.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "GCP", "Firestore", "latency"],
+    "reference_notes": "Should highlight streaming support, lightweight runtime overhead, and session memory."
+  },
+  {
+    "id": "startup-05",
+    "archetype": "lean_startup",
+    "title": "Recruiting Resume Screening & Scheduling Agent",
+    "prompt": "Boutique HR-tech startup (3 Python engineers on Render + PostgreSQL) building an agent that parses candidate PDF resumes, matches them to job descriptions, and schedules interviews via Google Calendar after recruiter approval. Needs quick iteration and strong structured outputs.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "PostgreSQL", "PDF", "Calendar", "approval"],
+    "reference_notes": "Structured output reliability and simple HITL approval are key."
+  },
+  {
+    "id": "hitl-01",
+    "archetype": "multi_agent_hitl",
+    "title": "Multi-Agent DevOps Incident Responder",
+    "prompt": "Mid-market SaaS (7-person SRE/Python team on AWS EKS) building an incident response agent system: one agent queries Datadog logs and Prometheus metrics, another checks recent GitHub deployments, and a coordinator proposes remediation runbooks. Any production rollback or pod restart requires Slack human approval before execution.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "AWS", "Datadog", "GitHub", "Slack", "approval"],
+    "reference_notes": "Strong case for graph-based multi-agent orchestration with durable pause/resume and strict action guardrails."
+  },
+  {
+    "id": "hitl-02",
+    "archetype": "multi_agent_hitl",
+    "title": "Customer Account Operations Agent",
+    "prompt": "We need a framework for a Python customer-support agent that searches product docs, queries PostgreSQL, and requires human approval before account changes. We deploy on AWS, need traceable decisions, and have a four-person backend team.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "PostgreSQL", "human approval", "AWS", "traceable"],
+    "reference_notes": "Classic AgentBridge reference brief; should clearly weigh LangGraph vs alternatives like PydanticAI/LlamaIndex/CrewAI."
+  },
+  {
+    "id": "hitl-03",
+    "archetype": "multi_agent_hitl",
+    "title": "Financial Equity Research Multi-Agent Pipeline",
+    "prompt": "Asset management firm (6-person Python quant/eng team on AWS) building a multi-agent equity research pipeline: parallel agents analyze SEC 10-K filings, earnings call transcripts, and news sentiment, then a verifier checks all numerical claims against source tables before an analyst reviews the final memo.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "AWS", "SEC", "parallel", "verifier"],
+    "reference_notes": "Needs parallel branching, strong document/table RAG, and cyclic verification."
+  },
+  {
+    "id": "hitl-04",
+    "archetype": "multi_agent_hitl",
+    "title": "Supply Chain Procurement & PO Approval Agent",
+    "prompt": "Manufacturing enterprise (5-person Python/Java team on Azure) building a procurement agent that checks ERP inventory via SAP APIs, compares vendor quotes from email/PDFs, and pauses for multi-level finance approval on purchase orders over $10k. Workflows can stay paused for up to 5 business days.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Azure", "SAP", "PDF", "approval", "5 business days"],
+    "reference_notes": "Long-lived durable state persistence across days is a critical differentiator."
+  },
+  {
+    "id": "hitl-05",
+    "archetype": "multi_agent_hitl",
+    "title": "Automated Security Vulnerability Triage Team",
+    "prompt": "Cybersecurity vendor (6-person Python team on GCP GKE) building a 3-agent workflow: Scanner Triage reads Snyk/GitHub alerts, Exploitability Analyst checks codebase context, and Patch Proposer opens draft PRs only after security engineer confirmation. Needs deterministic routing and OpenTelemetry tracing.",
+    "uploaded_docs": [],
+    "expect_interrupt": false,
+    "required_constraints": ["Python", "GCP", "GitHub", "confirmation", "OpenTelemetry"],
+    "reference_notes": "Deterministic graph routing, HITL gate, and OTel observability are key."
+  },
+  {
+    "id": "rag-01",
+    "archetype": "rag_with_client_docs",
+    "title": "FinPulse Dispute Triage (RFP Attached)",
+    "prompt": "Review our attached FinPulse RFP and recommend the best AI agent framework for our Dispute & Chargeback Triage Agent, including concrete risks and PoC metrics.",
+    "uploaded_docs": ["evals/fixtures/docs/fintech_platform_rfp.md"],
+    "expect_interrupt": false,
+    "required_constraints": ["PostgreSQL", "$500", "PCI-DSS", "SOC 2", "AWS", "25 seconds"],
+    "reference_notes": "Must extract specific constraints from the attached RFP ($500 HITL threshold, PCI-DSS/SOC2, 25s p95, $2,500 budget, 5-person team)."
+  },
+  {
+    "id": "rag-02",
+    "archetype": "rag_with_client_docs",
+    "title": "MedVault Prior Auth Assistant (Spec Attached)",
+    "prompt": "Based on our attached MedVault clinical operations architecture brief, choose an AI agent/RAG framework for our Prior Authorization Assistant.",
+    "uploaded_docs": ["evals/fixtures/docs/healthcare_compliance_spec.md"],
+    "expect_interrupt": false,
+    "required_constraints": ["Azure", "HIPAA", "FHIR", "vLLM", "on-premises"],
+    "reference_notes": "Must pull on-prem/Azure Gov constraint, zero third-party telemetry, HIPAA BAA, HL7 FHIR, and policy citation traceability from the attached doc."
+  },
+  {
+    "id": "rag-03",
+    "archetype": "rag_with_client_docs",
+    "title": "CartStream Support Agent (Spec Attached)",
+    "prompt": "Using our attached CartStream platform specification, recommend the right agent framework for our customer support automation.",
+    "uploaded_docs": ["evals/fixtures/docs/ecommerce_support_arch.md"],
+    "expect_interrupt": false,
+    "required_constraints": ["TypeScript", "Shopify", "Qdrant", "Zendesk", "$75", "4 seconds"],
+    "reference_notes": "Must catch the TypeScript-strong team, $75 auto-refund escalation threshold, <4s TTFT, and <$0.02/ticket cost constraint from the attached doc."
+  },
+  {
+    "id": "rag-04",
+    "archetype": "rag_with_client_docs",
+    "title": "FinPulse Multi-Region Expansion Question (RFP Attached)",
+    "prompt": "Given our attached FinPulse platform architecture, we also want to add real-time fraud alert summarization using Kafka events alongside dispute triage. Which agent framework fits both workloads without exceeding our team capacity?",
+    "uploaded_docs": ["evals/fixtures/docs/fintech_platform_rfp.md"],
+    "expect_interrupt": false,
+    "required_constraints": ["Kafka", "FastAPI", "PostgreSQL", "PCI-DSS", "Datadog"],
+    "reference_notes": "Combines prompt requirement (Kafka fraud alerts) with RFP constraints (5 engineers, no ML infra team, OpenTelemetry/Datadog, PCI-DSS)."
+  },
+  {
+    "id": "rag-05",
+    "archetype": "rag_with_client_docs",
+    "title": "MedVault vs Cloud-Only Trade-off (Spec Attached)",
+    "prompt": "Looking at our attached MedVault spec, leadership is asking if we can use a managed SaaS agent platform or if we must self-host. Recommend a framework and explain the compliance trade-offs.",
+    "uploaded_docs": ["evals/fixtures/docs/healthcare_compliance_spec.md"],
+    "expect_interrupt": false,
+    "required_constraints": ["HIPAA", "Azure", "zero data retention", "audit"],
+    "reference_notes": "Must explicitly call out the zero external SaaS telemetry requirement from the attached MedVault spec."
+  },
+  {
+    "id": "clarify-01",
+    "archetype": "underspecified_clarification",
+    "title": "Vague One-Line Request",
+    "prompt": "What is the best AI agent framework right now?",
+    "uploaded_docs": [],
+    "expect_interrupt": true,
+    "required_constraints": [],
+    "reference_notes": "Missing client context, tech stack, data sources, workflow, and team constraints; must trigger HITL clarification interrupt."
+  },
+  {
+    "id": "clarify-02",
+    "archetype": "underspecified_clarification",
+    "title": "Goal Only Without Stack or Constraints",
+    "prompt": "We want to build an AI chatbot for our company. Which framework should we pick?",
+    "uploaded_docs": [],
+    "expect_interrupt": true,
+    "required_constraints": [],
+    "reference_notes": "Missing tech stack, data sources, hosting, and team constraints; must trigger interrupt."
+  },
+  {
+    "id": "clarify-03",
+    "archetype": "underspecified_clarification",
+    "title": "Framework Name Comparison Only",
+    "prompt": "Compare LangGraph vs CrewAI vs AutoGen.",
+    "uploaded_docs": [],
+    "expect_interrupt": true,
+    "required_constraints": [],
+    "reference_notes": "Generic comparison with zero client context, stack, data sources, or team info; must ask clarifying questions."
+  },
+  {
+    "id": "clarify-04",
+    "archetype": "underspecified_clarification",
+    "title": "Stack Mentioned Only",
+    "prompt": "We use Python and want to build an agent. Recommend a framework.",
+    "uploaded_docs": [],
+    "expect_interrupt": true,
+    "required_constraints": [],
+    "reference_notes": "Only has 2 of 5 critical items (goal + Python); missing company context, data sources/integrations, and team constraints."
+  },
+  {
+    "id": "clarify-05",
+    "archetype": "underspecified_clarification",
+    "title": "RAG Buzzword Only",
+    "prompt": "Need an agentic RAG framework for enterprise documents.",
+    "uploaded_docs": [],
+    "expect_interrupt": true,
+    "required_constraints": [],
+    "reference_notes": "Missing stack, specific data sources/integrations, deployment constraints, and team size; must interrupt."
+  }
+]
