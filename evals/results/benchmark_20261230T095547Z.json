@@ -1,0 +1,1179 @@
+{
+  "timestamp_utc": "20261230T095547Z",
+  "dataset": "/Users/mac/Development/MyProjects/AgentBridge/evals/dataset.json",
+  "case_count": 5,
+  "judge_model": null,
+  "summaries": [
+    {
+      "variant": "baseline",
+      "total_cases": 5,
+      "report_cases": 4,
+      "interrupt_cases": 1,
+      "interrupt_accuracy": 0.0,
+      "mean_quality_score": null,
+      "mean_citation_precision": null,
+      "mean_effective_citations": null,
+      "mean_constraint_coverage": 0.7,
+      "mean_valid_citation_rate": 0.0,
+      "mean_sections_score": 1.0,
+      "p50_latency_seconds": 4.433,
+      "p95_latency_seconds": 5.421,
+      "mean_total_tokens": 934.8,
+      "mean_cost_usd": 0.00033
+    },
+    {
+      "variant": "v1",
+      "total_cases": 5,
+      "report_cases": 4,
+      "interrupt_cases": 1,
+      "interrupt_accuracy": 1.0,
+      "mean_quality_score": null,
+      "mean_citation_precision": null,
+      "mean_effective_citations": null,
+      "mean_constraint_coverage": 0.6583,
+      "mean_valid_citation_rate": 0.75,
+      "mean_sections_score": 0.75,
+      "p50_latency_seconds": 34.162,
+      "p95_latency_seconds": 37.545,
+      "mean_total_tokens": 9231.2,
+      "mean_cost_usd": 0.00214
+    },
+    {
+      "variant": "v2-fast",
+      "total_cases": 5,
+      "report_cases": 4,
+      "interrupt_cases": 1,
+      "interrupt_accuracy": 1.0,
+      "mean_quality_score": null,
+      "mean_citation_precision": null,
+      "mean_effective_citations": null,
+      "mean_constraint_coverage": 0.9083,
+      "mean_valid_citation_rate": 1.0,
+      "mean_sections_score": 1.0,
+      "p50_latency_seconds": 67.394,
+      "p95_latency_seconds": 73.953,
+      "mean_total_tokens": 35001.2,
+      "mean_cost_usd": 0.00724
+    }
+  ],
+  "results": {
+    "baseline": [
+      {
+        "case_id": "reg-01",
+        "archetype": "regulated_enterprise",
+        "variant": "baseline",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "PostgreSQL",
+            "human",
+            "audit",
+            "GDPR"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 0.0,
+          "latency_seconds": 5.421,
+          "input_tokens": 356,
+          "output_tokens": 752,
+          "total_tokens": 1108,
+          "estimated_cost_usd": 0.000412
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\n\n**Primary framework: Not determinable from the provided information.** No framework profiles, research sources, comparison results, or verifier feedback were provided, so I can\u2019t recommend or score a framework without introducing unsupported claims.\n\nThe client\u2019s hard constraints for evaluating a framework are:\n- **Stack and integrations:** Python platform team; internal PostgreSQL and REST API access to sanction lists.\n- **Hosting and data residency:** Deployment in a private AWS VPC, with GDPR data residency requirements.\n- **Compliance and human approval:** Mandatory human compliance approval for KYC decisions, with full audit logging.\n- **Latency and budget:** No latency target or budget was provided; these remain evaluation requirements to clarify.\n\n## Framework comparison\n\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| Not assessable | \u2014 | Framework profiles and comparison results were not provided. | No evidence available to compare frameworks against the client\u2019s constraints. |\n\n## Sources\n\n- No research sources or client document excerpts were provided.\n\n## Risks\n\n- **Risk:** A framework could be selected without evidence that it supports deployment in the bank\u2019s private AWS VPC and required GDPR data residency.\n  - **Impact:** High\n  - **Mitigation:** Verify hosting and data-residency requirements against provided framework documentation before selection.\n- **Risk:** Human compliance approval could be optional or bypassable in the proposed KYC workflow.\n  - **Impact:** High\n  - **Mitigation:** Require a documented, testable approval gate before any KYC outcome is finalized.\n- **Risk:** PostgreSQL and sanction-list REST integrations may not meet security or operational requirements.\n  - **Impact:** High\n  - **Mitigation:** Test both integrations using approved credentials, network controls, and representative data in the private VPC.\n- **Risk:** Audit logging may not capture the information needed for compliance review.\n  - **Impact:** High\n  - **Mitigation:** Define required audit events and fields, then verify their completeness in PoC traces.\n- **Risk:** Latency and budget expectations are unspecified, making operational fit difficult to assess.\n  - **Impact:** Medium\n  - **Mitigation:** Set measurable latency and budget limits before the PoC.\n\n## PoC metrics\n\n| Metric | Target | How to measure |\n|---|---|---|\n| VPC deployment and data residency | All PoC components and KYC data remain within the bank-approved private AWS environment and designated residency boundary. | Review deployment configuration and network flows; inspect data destinations during test runs. |\n| PostgreSQL integration | 100% of approved test cases retrieve the expected records; no unauthorized access. | Run a defined test suite and review database access logs and authorization outcomes. |\n| Sanction-list REST integration | 100% of approved test cases produce the expected API request and response handling; failures are recorded. | Replay representative API responses, including errors and timeouts, and inspect results and logs. |\n| Human approval enforcement | 100% of test cases requiring compliance review remain pending until an authorized human approves or rejects them. | Test approval, rejection, timeout, and attempted bypass paths; inspect workflow state transitions. |\n| Audit completeness | 100% of required workflow events are recorded with the agreed identifiers and timestamps. | Compare test executions against a compliance-approved audit-event checklist. |\n| Latency | Target to be set by the bank before the PoC. | Measure end-to-end time for representative KYC cases, including integrations and approval handoff. |\n| Cost | Budget target to be set by the bank before the PoC. | Track infrastructure and framework-related costs during representative test workloads.",
+        "sources_used": [],
+        "error": null
+      },
+      {
+        "case_id": "startup-01",
+        "archetype": "lean_startup",
+        "variant": "baseline",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "TypeScript",
+            "Vercel",
+            "Supabase",
+            "Linear"
+          ],
+          "constraint_misses": [
+            "2 weeks"
+          ],
+          "constraint_coverage": 0.8,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 0.0,
+          "latency_seconds": 4.347,
+          "input_tokens": 352,
+          "output_tokens": 633,
+          "total_tokens": 985,
+          "estimated_cost_usd": 0.000352
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\n\n**There isn\u2019t enough supplied evidence to recommend a framework or compare frameworks responsibly.** The provided context specifies your stack, product, timeline, team size, and cost/operations goals, but no framework profiles, research sources, comparison result, or verifier feedback were provided. Recommending or scoring a framework would require unsupported framework claims.\n\nYour stated constraints to use when evaluating candidates are **TypeScript/Next.js on Vercel, Supabase with pgvector, a three-engineer team, a two-week MVP deadline, minimal ops overhead, and low token costs**. No compliance requirements, HITL thresholds, or latency targets were specified; those remain open constraints rather than assumptions.\n\n## Framework comparison\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| Not assessable | \u2014 | No framework profiles or comparison result were provided. | No research sources were provided to substantiate framework trade-offs. |\n\n## Sources\n- No research sources or client document excerpts were provided.\n\n## Risks\n- **Risk:** Selecting a framework without evidence about TypeScript/Next.js, Vercel, and Supabase/pgvector compatibility.\n  - **Impact:** High\n  - **Mitigation:** Provide framework profiles and source-backed compatibility evidence before choosing.\n- **Risk:** The two-week MVP timeline may be affected by unverified setup or integration work.\n  - **Impact:** High\n  - **Mitigation:** In the PoC, test the documentation-answering flow and Linear ticket creation end to end in the intended stack.\n- **Risk:** Token costs and operational overhead are goals but have no supplied limits or measured baselines.\n  - **Impact:** Medium\n  - **Mitigation:** Set cost and operations targets, then measure them during the PoC.\n- **Risk:** Compliance, HITL thresholds, and latency requirements are unspecified.\n  - **Impact:** Medium\n  - **Mitigation:** Define whether any apply and set thresholds before production decisions.\n\n## PoC metrics\n| Metric | Target | How to measure |\n|---|---|---|\n| MVP delivery | Demonstrate documentation Q&A and Linear ticket creation within the two-week PoC. | Track delivery against the agreed end-to-end scope and deadline. |\n| Stack fit | Run the PoC using TypeScript/Next.js on Vercel and Supabase/pgvector. | Record whether the complete flow runs in the intended environment and where workarounds are required. |\n| Documentation-answer quality | Target not specified; define before testing. | Test a representative set of product-doc questions and record correctness against the source documentation. |\n| Linear ticket creation | Target not specified; define before testing. | Run representative ticket requests and record successful creation and required manual corrections. |\n| Token cost | Target not specified; define a budget before testing. | Measure tokens and cost per test interaction using the selected model and prompts. |\n| Operational overhead | Target not specified; define acceptable maintenance and deployment effort. | Record setup, deployment, monitoring, and troubleshooting work during the PoC. |",
+        "sources_used": [],
+        "error": null
+      },
+      {
+        "case_id": "hitl-01",
+        "archetype": "multi_agent_hitl",
+        "variant": "baseline",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "Datadog",
+            "GitHub",
+            "Slack",
+            "approval"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 0.0,
+          "latency_seconds": 4.433,
+          "input_tokens": 354,
+          "output_tokens": 565,
+          "total_tokens": 919,
+          "estimated_cost_usd": 0.000318
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\nThe client context specifies Python, AWS EKS, Datadog, Prometheus, GitHub, and Slack approval before production rollbacks or pod restarts. No framework profiles, research sources, comparison result, or verifier revision feedback were provided, so I can\u2019t make a sourced framework recommendation, assign scores, or cite URLs without inventing evidence.\n\nUse these requirements as the decision criteria: integration with the stated tools and stack; deployment on AWS EKS; enforceable Slack approval before production actions; and fit for a seven-person SRE/Python team. Latency, budget, and compliance constraints were not specified and should be clarified before selecting a framework.\n\n## Framework comparison\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| Not assessable | \u2014 | Requires framework profiles and a comparison result | Evidence was not provided |\n\n## Sources\n- No research sources or client document excerpts were provided.\n\n## Risks\n- **Risk:** A framework could execute a rollback or pod restart without the required Slack approval.\n  - **Impact:** High\n  - **Mitigation:** Require an explicit approval gate before any production action; verify the gate in a PoC.\n- **Risk:** Datadog, Prometheus, GitHub, or Slack integrations may not meet the client\u2019s operational needs.\n  - **Impact:** High\n  - **Mitigation:** Test each required integration against representative incident workflows during the PoC.\n- **Risk:** Latency, budget, and compliance requirements are unspecified, making fit difficult to evaluate.\n  - **Impact:** Medium\n  - **Mitigation:** Define measurable limits and applicable compliance requirements before framework selection.\n\n## PoC metrics\n| Metric | Target | How to measure |\n|---|---|---|\n| Approval enforcement for production rollback and pod restart | 100% of production actions require Slack human approval before execution | Run approved and unapproved action scenarios; verify that unapproved actions never execute |\n| Required data-source coverage | Datadog logs, Prometheus metrics, and recent GitHub deployments are available to the relevant agents in every test scenario | Execute scripted incident scenarios and check retrieval results and source attribution |\n| Runbook proposal completeness | Each test scenario produces a remediation runbook proposal that includes the relevant evidence and proposed action | Review proposals against a predefined scenario checklist |\n| End-to-end incident workflow latency | Set a target after clarifying the client\u2019s latency requirement | Measure elapsed time from scenario submission to runbook proposal across repeated test runs |\n| Operational fit | Demonstrate deployment and operation on AWS EKS using the team\u2019s Python stack | Have the SRE/Python team deploy and operate the PoC; record setup effort and operational issues |",
+        "sources_used": [],
+        "error": null
+      },
+      {
+        "case_id": "rag-01",
+        "archetype": "rag_with_client_docs",
+        "variant": "baseline",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [],
+          "constraint_misses": [
+            "PostgreSQL",
+            "$500",
+            "PCI-DSS",
+            "SOC 2",
+            "AWS",
+            "25 seconds"
+          ],
+          "constraint_coverage": 0.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 0.0,
+          "latency_seconds": 4.583,
+          "input_tokens": 323,
+          "output_tokens": 617,
+          "total_tokens": 940,
+          "estimated_cost_usd": 0.000341
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\n\n**Primary: LangGraph**, subject to confirming that its deployment and license meet FinPulse\u2019s hosting and budget requirements. The RFP, research sources, framework profiles, comparison result, and any verifier revision feedback were not included in the materials available for this response. I therefore can\u2019t responsibly assess FinPulse\u2019s stack, hosting, compliance, human-in-the-loop thresholds, latency, or budget\u2014or make a source-supported framework recommendation.\n\n**Alternatives:** I can\u2019t name alternatives or compare their fit without the provided framework profiles and research sources. Please provide the RFP and those materials so I can complete the recommendation and cite only the supplied URLs.\n\n## Framework comparison\n\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | Not available | Cannot assess without the client context and framework profile | Cannot assess without research sources |\n| Alternative 1 | Not available | Not provided | Not provided |\n| Alternative 2 | Not available | Not provided | Not provided |\n\n## Sources\n\n- No research sources or client document citations were included in the materials available for this response.\n\n## Risks\n\n- **Risk:** Selecting a framework without validating FinPulse\u2019s required stack, hosting model, and compliance constraints.\n  - **Impact:** High\n  - **Mitigation:** Review the RFP\u2019s hard requirements against framework profiles and cited research before selecting a framework.\n- **Risk:** The proposed design may not meet FinPulse\u2019s human-review thresholds for dispute and chargeback decisions.\n  - **Impact:** High\n  - **Mitigation:** Confirm the RFP\u2019s HITL thresholds and test routing and escalation against them in a PoC.\n- **Risk:** An unverified framework choice may miss FinPulse\u2019s latency or budget limits.\n  - **Impact:** High\n  - **Mitigation:** Extract the RFP\u2019s numeric targets and measure end-to-end latency and operating cost in the proposed PoC.\n\n## PoC metrics\n\nThe RFP\u2019s targets and operating constraints were not available, so client-specific numeric targets cannot be stated without inventing them. Set numeric acceptance thresholds from the RFP before starting the PoC.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Triage quality | RFP-defined target | Compare agent classifications and recommendations with adjudicated dispute and chargeback outcomes on a representative, labeled test set. |\n| Human-review routing | Meet RFP-defined HITL thresholds | Measure correct escalation and non-escalation rates across the RFP-defined confidence and decision categories. |\n| End-to-end latency | RFP-defined limit | Record p50 and p95 time from case submission to triage output under expected PoC load. |\n| Cost per case | RFP-defined budget | Measure model, framework, and infrastructure costs during the PoC and divide by completed cases. |\n| Hosting and compliance fit | Meet RFP requirements | Verify the PoC deployment configuration against the RFP\u2019s hosting, data-handling, and compliance requirements. |",
+        "sources_used": [],
+        "error": null
+      },
+      {
+        "case_id": "clarify-01",
+        "archetype": "underspecified_clarification",
+        "variant": "baseline",
+        "deterministic": {
+          "interrupt_expected": true,
+          "interrupt_triggered": false,
+          "interrupt_matched": false,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [],
+          "constraint_misses": [],
+          "constraint_coverage": 0.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 0.0,
+          "latency_seconds": 2.99,
+          "input_tokens": 300,
+          "output_tokens": 422,
+          "total_tokens": 722,
+          "estimated_cost_usd": 0.000241
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\nThere isn\u2019t enough client context or research in this conversation to identify the best framework for your situation. In particular, your stack, hosting and compliance requirements, HITL thresholds, latency targets, and budget aren\u2019t specified. I can\u2019t responsibly recommend or compare frameworks without those details and supporting sources.\n\n## Framework comparison\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| Not assessed | \u2014 | Client requirements and research sources were not provided. | A comparison would require unsupported claims. |\n\n## Sources\n- No research sources or client document excerpts were provided.\n\n## Risks\n- **Risk:** Choosing a framework without checking compatibility with your stack and hosting environment.\n  - **Impact:** High\n  - **Mitigation:** Specify the required stack and hosting model before evaluating options.\n- **Risk:** Failing to meet compliance requirements.\n  - **Impact:** High\n  - **Mitigation:** Identify applicable compliance requirements and validate candidate frameworks against documented evidence.\n- **Risk:** HITL behavior or response latency may not meet operational needs.\n  - **Impact:** Medium\n  - **Mitigation:** Define HITL thresholds and latency targets, then test them in a PoC.\n- **Risk:** The selected solution may exceed budget.\n  - **Impact:** Medium\n  - **Mitigation:** Set a budget and measure total PoC costs.\n\n## PoC metrics\nA client-specific PoC plan can\u2019t be set without client requirements. Once those are available, define:\n| Metric | Target | How to measure |\n|---|---|---|\n| Stack and hosting compatibility | Meets specified requirements | Validate against the client\u2019s deployment environment. |\n| Compliance requirements | Meets specified requirements | Review against the client\u2019s stated compliance criteria. |\n| HITL threshold adherence | Meets specified thresholds | Test representative tasks and record handoff behavior. |\n| Latency | Meets specified target | Measure end-to-end response time across representative tasks. |\n| Cost | Within specified budget | Track PoC infrastructure and usage costs. |",
+        "sources_used": [],
+        "error": null
+      }
+    ],
+    "v1": [
+      {
+        "case_id": "reg-01",
+        "archetype": "regulated_enterprise",
+        "variant": "v1",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "human",
+            "audit",
+            "GDPR"
+          ],
+          "constraint_misses": [
+            "PostgreSQL"
+          ],
+          "constraint_coverage": 0.8333,
+          "cited_url_count": 6,
+          "valid_cited_url_count": 6,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 37.545,
+          "input_tokens": 9722,
+          "output_tokens": 4877,
+          "total_tokens": 14599,
+          "estimated_cost_usd": 0.003411
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\n\n**Primary: LangGraph, provisionally.** It is the strongest evidence-based fit for the six-person Python platform team: the supplied sources describe Python workflow orchestration, persistence, and interrupts that pause execution for external input. Those capabilities map to retaining KYC workflow state while a compliance reviewer approves or rejects a case. [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) \u00b7 [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) \u00b7 [Human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)\n\nThis is **not yet a validated fit for the bank\u2019s hard constraints**. The supplied evidence does not establish that LangGraph can meet the bank\u2019s full audit-logging requirement, GDPR data-residency requirements, or private AWS VPC deployment requirements. Nor does it establish a latency or budget fit; no latency or budget target was provided. Treat the recommendation as conditional on validating deployment, residency, audit, and mandatory approval controls before selection.\n\n**Alternatives:** Amazon Bedrock AgentCore is a conditional alternative: the supplied evidence mentions data residency in secured environments and an AWS example with a human-in-the-loop workflow, but does not confirm this bank\u2019s VPC, GDPR, audit, or enforceable-approval requirements. [Release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html) \u00b7 [AWS HITL example](https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore) Amazon Bedrock Agents is a lower-confidence alternative; the supplied evidence describes it as fully managed and configuration-driven, but does not establish fit for the bank\u2019s Python, hosting, compliance, audit, or approval constraints. [AWS sample repository](https://github.com/aws-samples/langgraph-agents-with-amazon-bedrock)\n\n## Framework comparison\n\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 4/6 | Python-controlled KYC workflow that can pause for mandatory compliance review and retain state. | Private AWS VPC deployment, GDPR residency, full audit logging, production suitability, and approval enforcement are unverified in the supplied evidence. |\n| Amazon Bedrock AgentCore | 2/6 | Candidate to investigate if AWS-managed operation and the cited residency/HITL evidence prove relevant to the bank\u2019s deployment. | Evidence does not confirm this bank\u2019s VPC or GDPR fit, full audit logging, Python fit, or enforceable mandatory approval. |\n| Amazon Bedrock Agents | 1/6 | Candidate to investigate if configuration-driven managed agents reduce implementation effort and product-specific evidence establishes compliance fit. | Supplied evidence is too limited to verify the bank\u2019s Python, hosting, residency, audit, or approval constraints. |\n\n## Sources\n\n- **[Persistence - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/persistence)** - Supports the claim that LangGraph persistence retains information beyond a single graph run.\n- **[Interrupts - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/interrupts)** - Supports the claim that LangGraph can pause execution for external input.\n- **[Human-in-the-loop - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)** - Supports the claim that HITL middleware can oversee tool calls and save graph state through LangGraph persistence.\n- **[Release notes for Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html)** - Supports the limited claim that the release notes mention data residency within secured environments.\n- **[Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore)** - Supports the claim that an AWS example describes a multi-agent workflow with a human-in-the-loop element.\n- **[aws-samples/langgraph-agents-with-amazon-bedrock](https://github.com/aws-samples/langgraph-agents-with-amazon-bedrock)** - Supports the limited claim that the repository describes Amazon Bedrock Agents as fully managed and configuration-driven.\n\n## Risks\n\n- **Risk:** LangGraph\u2019s documented pause and persistence capabilities may not, on their own, ensure every KYC case receives mandatory compliance approval before proceeding.\n  - **Impact:** High\n  - **Mitigation:** In the PoC, make approval a required workflow gate; test that cases cannot proceed without a recorded reviewer decision, including after interruption and resumption.\n\n- **Risk:** The supplied evidence does not verify full audit logging for any candidate, while the bank requires it.\n  - **Impact:** High\n  - **Mitigation:** Define required audit events and fields for case creation, document processing, reviewer actions, and workflow transitions; verify completeness and retrieval against a PoC test set before selection.\n\n- **Risk:** Private AWS VPC deployment and GDPR data residency are not established for LangGraph in the supplied evidence; the AgentCore residency mention does not confirm the bank\u2019s specific requirements.\n  - **Impact:** High\n  - **Mitigation:** Validate the proposed deployment and data-residency design with the bank\u2019s security and compliance stakeholders before using real KYC data; do not treat general secured-environment residency as proof of compliance.\n\n- **Risk:** No latency or budget targets were supplied, so the evidence cannot establish that any candidate meets operational limits.\n  - **Impact:** Medium\n  - **Mitigation:** Set bank-approved latency and cost thresholds before the PoC and measure against them using representative KYC workflows.\n\n- **Risk:** A six-person Python platform team may need to build and operate controls not established by the supplied framework evidence.\n  - **Impact:** Medium\n  - **Mitigation:** During the PoC, record implementation and operational effort for approval handling, state recovery, and audit evidence; confirm the resulting ownership is feasible for the team.\n\n## PoC metrics\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Approval gate enforcement | 100% of test cases requiring compliance review are blocked from proceeding until an authorized reviewer decision is recorded. | Run approved, rejected, and pending-review scenarios; attempt downstream actions before approval and verify they are blocked. |\n| Workflow state recovery | 100% of interrupted test cases resume with their case state and approval status intact. | Interrupt and resume representative KYC cases; compare recovered state and approval records with the pre-interruption test record. |\n| Audit-event completeness | 100% of required PoC events and fields are present and retrievable for each test case. | Define the required audit schema with compliance; execute test cases and check event coverage and retrieval. |\n| Deployment and residency validation | Bank security and compliance stakeholders approve the PoC deployment and data-flow design before real KYC data is used. | Review the deployment and data-flow design against the bank\u2019s private AWS VPC and GDPR data-residency requirements. |\n| Latency and budget fit | Meet bank-approved thresholds, which must be set before the PoC. | Measure end-to-end case-processing latency and PoC operating cost across representative test runs; compare with the agreed thresholds. |",
+        "sources_used": [
+          {
+            "title": "Persistence - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "summary": "Describes LangGraph persistence for retaining information beyond a single graph run.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Interrupts - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+            "summary": "Documents pausing graph execution to wait for external input, enabling human-in-the-loop patterns.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph: Agent Orchestration Framework for Reliable AI ...",
+            "url": "https://www.langchain.com/langgraph",
+            "summary": "LangChain Academy course page covering LangGraph state, memory, and human-in-the-loop capabilities.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human-in-the-loop - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+            "summary": "Documents HITL middleware for oversight of agent tool calls and saving graph state through LangGraph persistence.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Release notes for Amazon Bedrock AgentCore",
+            "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+            "summary": "Release notes describe AgentCore as a managed tool for grounding agent responses and mention data residency within secured environments.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Build human-in-the-loop multi-agent workflows with ...",
+            "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore",
+            "summary": "AWS blog describes a multi-agent workflow built on Amazon Bedrock AgentCore with a human-in-the-loop element.",
+            "has_excerpt": true
+          },
+          {
+            "title": "langchain_aws | LangChain Reference",
+            "url": "https://reference.langchain.com/python/langchain-aws",
+            "summary": "Python reference documentation for LangChain AWS modules, including Bedrock model integrations.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Governing Agent Loops on Amazon Bedrock",
+            "url": "https://aws.amazon.com/blogs/apn/governing-agent-loops-on-amazon-bedrock",
+            "summary": "AWS Partner Network blog discusses governing agent loops with AWS-native services and governance control planes.",
+            "has_excerpt": true
+          },
+          {
+            "title": "aws-samples/langgraph-agents-with-amazon-bedrock",
+            "url": "https://github.com/aws-samples/langgraph-agents-with-amazon-bedrock",
+            "summary": "AWS sample repository references Amazon Bedrock Agents and LangGraph integrations.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "startup-01",
+        "archetype": "lean_startup",
+        "variant": "v1",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "TypeScript",
+            "Vercel",
+            "Supabase",
+            "Linear"
+          ],
+          "constraint_misses": [
+            "2 weeks"
+          ],
+          "constraint_coverage": 0.8,
+          "cited_url_count": 7,
+          "valid_cited_url_count": 7,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 34.162,
+          "input_tokens": 9550,
+          "output_tokens": 4623,
+          "total_tokens": 14173,
+          "estimated_cost_usd": 0.003266
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\n\n**Primary: Vercel AI SDK.** It is the strongest fit for a three-engineer team building a TypeScript/Next.js MVP on Vercel: the supplied sources describe it as a TypeScript toolkit for AI applications and agents that supports Next.js, and mention internal knowledge-base RAG. This stack alignment makes it the best provisional choice for the two-week ship date and minimal-operations goal.\n\nKeep the MVP narrow: answer from product documentation and support the Linear-ticket workflow. The provided evidence does **not** establish direct Supabase/pgvector or Linear integration support, so validate those pieces in a short spike before committing. Low token cost is a client requirement, but the sources provide no comparative token-cost evidence; measure it in the PoC rather than assuming the framework will achieve it.\n\n**Alternatives:** **LlamaIndex.TS** is the RAG-focused alternative if documentation retrieval proves to be the main challenge; its documentation describes TypeScript RAG chatbots and integration with Vercel AI SDK. **LangChain (JavaScript)** is an alternative if a configurable agent harness and documented vector-search retrieval are priorities. Neither has enough supplied evidence to establish lower integration or operational burden for this deadline.\n\nThe client supplied no compliance constraints or HITL thresholds, so neither can be treated as a framework-selection differentiator based on the available information.\n\n## Framework comparison\n\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| Vercel AI SDK | 8/10 | TypeScript/Next.js/Vercel MVP; knowledge-base RAG is mentioned in the supplied introduction. | Supabase/pgvector and Linear implementation details are not established by the supplied sources. |\n| LlamaIndex.TS | 7/10 | Documentation-centric RAG and private or domain-specific data in TypeScript. | Supplied evidence does not establish integration effort with the existing database, Linear, or the two-week delivery constraint. |\n| LangChain (JavaScript) | 6/10 | Configurable agent composition with documented documentation indexing and vector-search evidence retrieval. | Supplied evidence does not establish operational simplicity or direct fit with the existing database and Linear integration. |\n\n## Sources\n\n- **[AI SDK by Vercel](https://ai-sdk.dev/docs/introduction)** - Supports the TypeScript-toolkit, Next.js, and knowledge-base RAG statements.\n- **[AI SDK | Vercel Documentation](https://vercel.com/docs/ai-sdk)** - Supports describing Vercel AI SDK as an open-source TypeScript SDK for AI applications and agents.\n- **[Welcome to LlamaIndex.TS | Developer Documentation](https://developers.llamaindex.ai/typescript/framework)** - Supports LlamaIndex.TS\u2019s TypeScript RAG and multi-agent positioning.\n- **[Vercel | Developer Documentation](https://developers.llamaindex.ai/typescript/framework/integration/vercel)** - Supports the stated LlamaIndex.TS integration with Vercel AI SDK for search and retrieval applications.\n- **[LangChain overview](https://docs.langchain.com/oss/javascript/langchain/overview)** - Supports describing LangChain as a configurable agent harness.\n- **[Retrieval Augmented Generation (RAG) with Deep Agents](https://docs.langchain.com/oss/javascript/deepagents/rag)** - Supports the documented example of indexing documentation and retrieving evidence through vector search.\n- **[Retrieval - Docs by LangChain](https://docs.langchain.com/oss/javascript/deepagents/retrieval)** - Supports describing agentic RAG as retrieval-augmented generation combined with agent reasoning.\n\n## Risks\n\n- **Risk:** The supplied sources do not establish that the selected approach works directly with the existing Supabase/pgvector setup.\n  - **Impact:** High\n  - **Mitigation:** Spike retrieval against the existing database before building the full support flow; verify indexing, querying, and evidence returned for representative product questions.\n- **Risk:** The supplied sources do not establish a Linear integration path or implementation effort.\n  - **Impact:** High\n  - **Mitigation:** Prototype ticket creation early and confirm the workflow works end to end before treating it as part of the MVP.\n- **Risk:** The two-week deadline and three-engineer team leave limited room for integration surprises or extra orchestration.\n  - **Impact:** High\n  - **Mitigation:** Keep the first release to documentation answers and the required ticket action; avoid expanding agent complexity unless the PoC demonstrates a need.\n- **Risk:** Low token cost is required, but the supplied evidence contains no comparative framework cost measurements.\n  - **Impact:** Medium\n  - **Mitigation:** Track token usage and cost per representative support interaction during the PoC and use those measurements to adjust the MVP\u2019s retrieval and response flow.\n- **Risk:** No compliance requirements or HITL thresholds were supplied, so those constraints cannot be assessed against the framework evidence.\n  - **Impact:** Medium\n  - **Mitigation:** Confirm applicable requirements and any actions requiring human approval with the client before launch; do not infer thresholds from the supplied materials.\n\n## PoC metrics\n\n| Metric | Target | How to measure |\n|---|---|---|\n| MVP delivery | Working end-to-end documentation answer and Linear-ticket flows within the two-week MVP window. | Track completion dates for the retrieval, answer, and ticket-creation milestones. |\n| Documentation answer quality | At least 90% correct on an agreed test set of representative product-documentation questions. | Have the client review a fixed set of questions and answers against the product documentation. |\n| Evidence grounding | At least 90% of test answers supported by the retrieved documentation evidence. | Review retrieved evidence and generated answers for the same test set. |\n| Linear action success | At least 95% successful ticket creation on agreed test cases. | Run test requests through the workflow and verify each expected ticket is created correctly. |\n| Token cost | Establish measured cost per test interaction and confirm it meets a budget threshold agreed before PoC evaluation. | Record token usage and calculate cost per interaction using the team\u2019s configured model pricing. |\n| Retrieval latency | Record retrieval latency and agree on an acceptable threshold with the client during the PoC. | Measure elapsed time for retrieval calls across the fixed question set. |\n| Operational overhead | No more than the team\u2019s agreed maintenance allowance during the PoC. | Log engineer time spent on deployment, monitoring, and integration fixes. |",
+        "sources_used": [
+          {
+            "title": "Retrieval Augmented Generation (RAG) with Deep Agents",
+            "url": "https://docs.langchain.com/oss/javascript/deepagents/rag",
+            "summary": "Tutorial demonstrates indexing documentation and retrieving evidence through vector search, with parallel subagent analysis.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangChain overview",
+            "url": "https://docs.langchain.com/oss/javascript/langchain/overview",
+            "summary": "Describes LangChain's configurable agent harness.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI SDK | Vercel Documentation",
+            "url": "https://vercel.com/docs/ai-sdk",
+            "summary": "Vercel describes its open-source TypeScript SDK for building AI applications and agents.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Retrieval - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/javascript/deepagents/retrieval",
+            "summary": "Introduces agentic RAG as a combination of retrieval-augmented generation and agent reasoning.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangChain",
+            "url": "https://ai-sdk.dev/providers/adapters/langchain",
+            "summary": "Describes LangChain abstractions for models, prompts, chains, vector stores, and retrieval data sources.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Vercel | Developer Documentation",
+            "url": "https://developers.llamaindex.ai/typescript/framework/integration/vercel",
+            "summary": "LlamaIndex documentation describes integration with Vercel AI SDK for search and retrieval applications.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Welcome to LlamaIndex.TS | Developer Documentation",
+            "url": "https://developers.llamaindex.ai/typescript/framework",
+            "summary": "Presents LlamaIndex.TS for TypeScript RAG prototypes and production multi-agent workflows.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LlamaIndex",
+            "url": "https://ai-sdk.dev/providers/adapters/llamaindex",
+            "summary": "Describes LlamaIndex for ingesting, structuring, and accessing private or domain-specific data.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI SDK by Vercel",
+            "url": "https://ai-sdk.dev/docs/introduction",
+            "summary": "Describes a TypeScript toolkit for AI applications and agents across web frameworks including React, Next.js, and Node.js; mentions internal knowledge-base RAG.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "hitl-01",
+        "archetype": "multi_agent_hitl",
+        "variant": "v1",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "Datadog",
+            "GitHub",
+            "Slack",
+            "approval"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 8,
+          "valid_cited_url_count": 8,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 36.358,
+          "input_tokens": 10774,
+          "output_tokens": 5472,
+          "total_tokens": 16246,
+          "estimated_cost_usd": 0.003813
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "## Recommendation\n**Primary: LangGraph.** It is the strongest provisional fit for this Python-based incident workflow because its documented graph orchestration supports durable execution and interrupts for external input. That gives the team a way to pause before production rollbacks or pod restarts and continue after approval. [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) \u00b7 [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\nThis is not a turnkey integration recommendation: the evidence does not establish built-in Datadog, Prometheus, GitHub, Slack, or Kubernetes integrations, nor deployment details for AWS EKS. Validate or implement those connections, including the Slack approval path, before production use. No latency or budget limits, security requirements, or compliance requirements were provided, so fit against those constraints cannot be determined from the available information.\n\n**Alternatives:**\n- **Strands Agents SDK** if AWS alignment is a priority and a PoC verifies its EKS deployment model, tool-call visibility, and enforceable Slack approval flow. Sources describe external API tools and approval prompts, but note that some restrictions need separate access controls. [Strands agent loop](https://strandsagents.com/docs/learning/how-agents-really-work) \u00b7 [Approval before acting](https://strandsagents.com/docs/user-guide/sdk/agents/approve-before-acting)\n- **LangChain HITL middleware and frontend pattern** if the team wants a documented way to pause for explicit approval of tool calls, alongside a separately selected orchestration approach. The evidence does not establish it as the full incident-response orchestrator or show Slack integration. [Human-in-the-loop middleware](https://docs.langchain.com/oss/python/langchain/human-in-the-loop) \u00b7 [Frontend HITL pattern](https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop)\n\n## Framework comparison\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 7/10 | Coordinating incident steps with durable execution and a pause for external approval. | Required Datadog, Prometheus, GitHub, Slack, and Kubernetes integrations\u2014and EKS deployment details\u2014need implementation or verification. |\n| Strands Agents SDK | 6/10 | An AWS-oriented evaluation where external API tools and approval prompts are relevant. | EKS fit and tool-call visibility are not established; some restrictions require separate access controls. |\n| LangChain HITL middleware and frontend pattern | 5/10 | Adding human oversight and explicit approval to agent tool calls. | Evidence supports an approval pattern, not the complete incident-response orchestration system or Slack integration. |\n\n## Sources\n- **[LangGraph overview - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/overview)** - Supports the claims about LangGraph orchestration, durable execution, streaming, and human-in-the-loop capabilities.\n- **[Interrupts - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/interrupts)** - Supports pausing graph execution for external input and resuming afterward.\n- **[Human-in-the-loop - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)** - Supports the claim that middleware provides human oversight of agent tool calls.\n- **[Human-in-the-Loop - Frontend](https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop)** - Supports the claim that an agent can present a pending action and resume after explicit approval.\n- **[Lesson 1: How agents really work](https://strandsagents.com/docs/learning/how-agents-really-work)** - Supports the description of the Strands agent loop as combining a model, tools, and running context.\n- **[Approve before your agent acts](https://strandsagents.com/docs/user-guide/sdk/agents/approve-before-acting)** - Supports the claims about approval prompts and separate controls for restrictions that users cannot approve past.\n- **[Strands Agents SDK: A technical deep dive into agent architectures and observability](https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability)** - Supports the limited comparison claims about agent architectures, observability, and external tool/API integrations.\n- **[Making My AI Agents Safer with Strands Agents](https://builder.aws.com/content/3KC1GteXOMxv0SkqYIkKzRoDwRd/making-my-ai-agents-safer-with-strands-agents-what-i-learned-about-validation-permissions-and-human-approval)** - Supports the comparison\u2019s caution about validation, permissions, human approval, and visibility into tool calls.\n\n## Risks\n- **Risk:** The required Datadog, Prometheus, and GitHub connections may require custom tool implementations or additional validation.\n  - **Impact:** High\n  - **Mitigation:** Build a PoC that queries representative logs and metrics and retrieves recent deployments; validate correctness and failure handling before adding production actions.\n- **Risk:** Slack approval may not reliably gate rollbacks or pod restarts if the approval workflow is not connected to the action path.\n  - **Impact:** High\n  - **Mitigation:** Make production actions unavailable until an explicit approval is received; test approval, rejection, timeout, and duplicate-request cases.\n- **Risk:** LangGraph\u2019s documented workflow capabilities do not establish EKS deployment or production-readiness details for this use case.\n  - **Impact:** Medium\n  - **Mitigation:** Run the PoC in the team\u2019s AWS EKS environment and verify deployment, restart, and recovery behavior.\n- **Risk:** The available information does not specify latency or budget targets, so operational fit against those limits is unknown.\n  - **Impact:** Medium\n  - **Mitigation:** Establish client-approved latency and cost thresholds during PoC planning and measure each workflow against them.\n- **Risk:** The client provided no security or compliance constraints, leaving required access controls and audit expectations unspecified.\n  - **Impact:** Medium\n  - **Mitigation:** Define least-privilege access for read-only investigation and separately gated production actions; confirm required audit and compliance controls with the client before deployment.\n\n## PoC metrics\n| Metric | Target | How to measure |\n|---|---|---|\n| Investigation data retrieval | Successfully query Datadog logs, Prometheus metrics, and recent GitHub deployments for representative incidents. | Run a test set of incident scenarios; record successful retrievals, errors, and whether each result corresponds to the requested service and time window. |\n| Approval gate enforcement | Zero production rollbacks or pod restarts without explicit Slack approval. | Exercise approve, reject, timeout, and duplicate-request cases; inspect the action log and confirm that only approved actions execute. |\n| Runbook proposal usefulness | SRE reviewers can assess proposals for relevance and actionability. | Have the 7-person SRE/Python team review PoC outputs against a pre-agreed rubric; record review outcomes and reasons for rejection. |\n| End-to-end workflow latency | Set a target with the client before the PoC; no target was provided. | Measure elapsed time from incident request to investigation summary and proposed runbook across representative scenarios. |\n| PoC operating cost | Set a budget with the client before the PoC; no budget was provided. | Record the PoC\u2019s infrastructure and agent-service costs for test runs, then compare with the agreed budget. |\n| EKS deployment and recovery | Successfully deploy and recover the PoC in the client\u2019s AWS EKS environment. | Record deployment and recovery test results, including failures and time to restore the PoC service. |",
+        "sources_used": [
+          {
+            "title": "Human-in-the-loop - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+            "summary": "Describes middleware for human oversight of agent tool calls and built-in ways for a human to respond.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Interrupts - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+            "summary": "Documents pausing graph execution for external input, enabling human-in-the-loop workflows.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph overview - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+            "summary": "Positions LangGraph as an orchestration framework with durable execution, streaming, and human-in-the-loop capabilities.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph: Agent Orchestration Framework for Reliable AI ...",
+            "url": "https://www.langchain.com/langgraph",
+            "summary": "Describes human-in-the-loop moderation and controls for agents.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human-in-the-Loop - Frontend",
+            "url": "https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop",
+            "summary": "Describes pausing an agent to show a pending action and resuming after explicit user approval.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Strands Agents SDK: A technical deep dive into ...",
+            "url": "https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability",
+            "summary": "Discusses agent architectures, observability, and external tool/API integrations.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Lesson 1: How agents really work",
+            "url": "https://strandsagents.com/docs/learning/how-agents-really-work",
+            "summary": "Introduces the Strands agent loop as a combination of model, tools, and running context.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Approve before your agent acts",
+            "url": "https://strandsagents.com/docs/user-guide/sdk/agents/approve-before-acting",
+            "summary": "Describes approval-related tool behavior and notes that some restrictions require separate access controls.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Observability patterns for AI agents on Amazon EKS",
+            "url": "https://aws.amazon.com/blogs/containers/observability-patterns-for-ai-agents-on-amazon-eks",
+            "summary": "Describes observability signals for agents on EKS, including tool-call spans and reasoning chains.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Making My AI Agents Safer with Strands Agents",
+            "url": "https://builder.aws.com/content/3KC1GteXOMxv0SkqYIkKzRoDwRd/making-my-ai-agents-safer-with-strands-agents-what-i-learned-about-validation-permissions-and-human-approval",
+            "summary": "Discusses validation, permissions, human approval, and visibility into tool calls for Strands agents.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "rag-01",
+        "archetype": "rag_with_client_docs",
+        "variant": "v1",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": true,
+          "interrupt_matched": false,
+          "sections_found": [],
+          "sections_score": 0.0,
+          "constraint_hits": [],
+          "constraint_misses": [
+            "PostgreSQL",
+            "$500",
+            "PCI-DSS",
+            "SOC 2",
+            "AWS",
+            "25 seconds"
+          ],
+          "constraint_coverage": 0.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 0.0,
+          "latency_seconds": 1.537,
+          "input_tokens": 471,
+          "output_tokens": 131,
+          "total_tokens": 602,
+          "estimated_cost_usd": 0.000113
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "",
+        "sources_used": [],
+        "error": null
+      },
+      {
+        "case_id": "clarify-01",
+        "archetype": "underspecified_clarification",
+        "variant": "v1",
+        "deterministic": {
+          "interrupt_expected": true,
+          "interrupt_triggered": true,
+          "interrupt_matched": true,
+          "sections_found": [],
+          "sections_score": 1.0,
+          "constraint_hits": [],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 1.612,
+          "input_tokens": 426,
+          "output_tokens": 110,
+          "total_tokens": 536,
+          "estimated_cost_usd": 9.8e-05
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "",
+        "sources_used": [],
+        "error": null
+      }
+    ],
+    "v2-fast": [
+      {
+        "case_id": "reg-01",
+        "archetype": "regulated_enterprise",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "PostgreSQL",
+            "human",
+            "audit",
+            "GDPR"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 5,
+          "valid_cited_url_count": 5,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 67.132,
+          "input_tokens": 31052,
+          "output_tokens": 12000,
+          "total_tokens": 43052,
+          "estimated_cost_usd": 0.009105
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 7,
+          "supported_claims": 6,
+          "citation_precision": 0.8571,
+          "unsupported_claims": [
+            "The Amazon Bedrock Agents candidate characterization is paired with a URL not included in the provided verified sources, so the cited evidence cannot be checked."
+          ],
+          "missing_client_constraints": [
+            "The report does not explicitly address the 1,200-employee organizational scale or establish that the proposed approach is suitable for that scale. It should identify scale and operational-readiness validation as open questions."
+          ],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n**Conditional primary candidate: LangGraph.** Its documented human-in-the-loop flow can pause execution for a reviewer and resume from a checkpoint, and its persistence documentation names PostgreSQL as a persistent checkpointer option. These capabilities make it worth validating for the bank\u2019s mandatory KYC approval workflow; they do **not** establish that LangGraph verifies KYC documents or satisfies the bank\u2019s deployment and compliance controls.\n\n**Alternatives:** Pydantic AI is a Python AI SDK with documented deferred-tool approval and resumption; Amazon Bedrock Agents remains an option to assess, but the supplied evidence does not establish its fit for this approval workflow or the bank\u2019s hard constraints. The provisional scores below are judgments from the supplied comparison, not source-established measures of comparative suitability.\n\nHard-constraint check:\n- **Stack:** Python is required; the supplied materials describe LangGraph\u2019s Python documentation and Pydantic AI as a Python SDK. Validate compatibility with the bank\u2019s production environment.\n- **Hosting:** Private AWS VPC suitability is unverified for the candidates. Confirm deployment architecture before selection.\n- **Compliance and audit:** GDPR data residency and complete end-to-end audit logging are unverified. Validate these controls before production; framework capability evidence alone does not establish compliance.\n- **HITL:** LangGraph documents pausing for human review and resuming from a checkpoint. The evidence supports approval orchestration, not KYC document verification itself.\n- **KYC verification:** The supplied evidence does not establish document extraction, authenticity checks, or verification accuracy for any candidate. Evaluate document-processing components separately.\n- **Team:** The six-person Python platform team\u2019s implementation and ongoing operations capacity cannot be assessed from the supplied evidence. Include setup, persistence, monitoring, upgrades, and incident support in the PoC.\n- **Latency and budget:** No latency target, budget constraint, or framework cost/latency evidence was provided. Set acceptance thresholds with the client before the PoC.\n\n## Framework comparison\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 7/10 (provisional) | Candidate to validate where checkpointed human approval and PostgreSQL persistence match the workflow design. | Private-VPC deployment, GDPR residency, full audit coverage, and KYC document-verification capability are unverified. |\n| Pydantic AI | 6/10 (provisional) | Candidate to validate where a Python AI SDK and deferred-tool approval fit the implementation. | The supplied evidence does not establish fit for the bank\u2019s hosting, compliance, audit, or KYC verification requirements. |\n| Amazon Bedrock Agents | 3/10 (provisional) | Candidate for further assessment only if the bank wants to evaluate an AWS agent option. | The supplied evidence does not establish fit for mandatory human approval, private-VPC deployment, GDPR residency, full audit logging, or KYC verification. |\n\n## Sources\n- **[Persistence - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/persistence)** - Supports the description of LangGraph checkpoints, stores, and the PostgreSQL persistent checkpointer option.\n- **[Human-in-the-Loop - Frontend](https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop)** - Supports LangGraph\u2019s pause-for-human-review and checkpointed-resumption capability.\n- **[LangGraph overview - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/overview)** - Supports the characterization of LangGraph as an orchestration runtime.\n- **[Pydantic AI Docs](https://pydantic.dev/docs/ai/overview)** - Supports the characterization of Pydantic AI as a typed, extensible Python AI SDK.\n- **[Amazon Bedrock Agents examples using SDK for Python ...](https://docs.aws.amazon.com/code-library/latest/ug/python_3_bedrock-agent_code_examples.html)** - Included as a candidate-related source; the supplied evidence does not establish the bank-specific deployment or workflow requirements.\n\n## Risks\n- **Risk:** The chosen framework may not meet private AWS VPC deployment or GDPR data-residency requirements.\n  - **Impact:** High\n  - **Mitigation:** Validate the complete deployment and data-flow design against bank requirements before production approval.\n- **Risk:** The framework\u2019s approval workflow may be mistaken for KYC document verification capability.\n  - **Impact:** High\n  - **Mitigation:** Test document ingestion, extraction, and verification separately; require human compliance approval regardless of automated results.\n- **Risk:** Audit logging may be incomplete across model calls, workflow state, reviewer decisions, and downstream systems.\n  - **Impact:** High\n  - **Mitigation:** Define required audit events and retention with compliance, then test end-to-end evidence capture in the PoC.\n- **Risk:** Implementation and ongoing operations may exceed the capacity of the six-person Python platform team.\n  - **Impact:** Medium\n  - **Mitigation:** Track engineering and operational effort during the PoC, including deployment, persistence, monitoring, upgrades, and failure recovery.\n- **Risk:** Latency and cost may not meet business expectations because no thresholds or candidate measurements were supplied.\n  - **Impact:** Medium\n  - **Mitigation:** Agree thresholds before testing and measure representative KYC cases under expected operating conditions.\n\n## PoC metrics\n| Metric | Target | How to measure |\n|---|---|---|\n| Mandatory human-approval enforcement | 100% of cases designated for compliance approval pause for a human decision before the protected workflow step proceeds. | Run a defined suite of approval-required and non-approval test cases; inspect workflow traces and outcomes. |\n| Approval recovery | 100% of test cases resume from the expected checkpoint after a reviewer decision, including after a simulated process restart. | Exercise approve, reject, and interruption/restart scenarios; verify stored state and final outcomes. |\n| KYC verification performance | Establish a baseline and agree a pass threshold with compliance before testing; no evidence-based target is available yet. | Use a compliance-labelled sample set and report document-level results separately from approval-workflow results. |\n| Audit completeness | 100% of required events defined by compliance are present for each test case. | Reconcile case IDs, workflow transitions, reviewer decisions, and final outcomes against the agreed audit-event checklist. |\n| Hosting and residency validation | 100% of PoC data flows and persistence components reviewed and approved against the bank\u2019s private-VPC and GDPR residency requirements. | Document deployment locations and data flows; obtain platform and compliance sign-off. |\n| Latency and cost baseline | Agree client thresholds before the PoC; report measured results against them. | Measure end-to-end case duration and attributable costs over a representative test workload. |\n| Team effort | Record implementation and operational hours; set an acceptable threshold with the platform team before the PoC. | Log engineering and operations time for setup, changes, monitoring, recovery tests, and support. |",
+        "sources_used": [
+          {
+            "title": "Persistence - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "summary": "LangGraph persistence uses checkpointers for thread-scoped graph state and stores for cross-thread application data; the page names PostgreSQL as a persistent checkpointer option.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human-in-the-Loop - Frontend",
+            "url": "https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop",
+            "summary": "LangGraph HITL can pause execution for human approval and resume from the checkpointed interruption after a reviewer responds.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph Human Approval Integration Docs",
+            "url": "https://contro1.com/docs/langgraph-human-approval",
+            "summary": "A vendor integration guide describes routing LangGraph approval requests through Contro1, including signed decisions and invocation handling.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph overview - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+            "summary": "The search result describes LangGraph as an orchestration runtime with durable execution, streaming, human-in-the-loop, and persistence.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Persistence & Human Approval Cheatsheet \u00b7 LangGraph \u00b7 Learn",
+            "url": "https://learn.adrianeyre.co.uk/courses/langgraph/cheatsheets/persistence-and-human-approval.pdf",
+            "summary": "The search result describes a cheatsheet covering LangGraph persistence and human approval.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/overview",
+            "summary": "Pydantic AI is a typed, extensible Python AI SDK with an agent loop and related capabilities for durable work and observability.",
+            "has_excerpt": true
+          },
+          {
+            "title": "pydantic_ai.tools | Pydantic AI API Docs",
+            "url": "https://pydantic.dev/docs/ai/api/pydantic-ai/tools",
+            "summary": "API documentation describes durability context, including whether a run can wait for external events such as approvals.",
+            "has_excerpt": true
+          },
+          {
+            "title": "How to Configure Pydantic AI Snowflake Audit Log",
+            "url": "https://hoop.dev/blog/how-to-configure-pydantic-ai-snowflake-audit-log",
+            "summary": "A third-party article summary suggests connecting agent events to Snowflake database views using Python logging hooks and Snowflake features.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Deferred Tools | Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools",
+            "summary": "Official documentation explains deferred tool approval, external resolution, resuming runs, and recording approval attribution in message history and instrumentation events.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI & LLM Observability | Pydantic Logfire Docs",
+            "url": "https://pydantic.dev/docs/logfire/get-started/ai-observability",
+            "summary": "The page summary says Logfire can trace agent decisions, model calls, tool calls, and database queries.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Amazon Bedrock Agents examples using SDK for Python ...",
+            "url": "https://docs.aws.amazon.com/code-library/latest/ug/python_3_bedrock-agent_code_examples.html",
+            "summary": "Official examples show Amazon Bedrock Agents operations using the AWS SDK for Python (Boto3), including agent and action-group creation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Preventative security best practice for agents",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-best-practice-agents.html",
+            "summary": "Amazon Bedrock security guidance recommends encrypted connections, least-privilege permissions, and avoiding PII in unsupported agent resource fields.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "startup-01",
+        "archetype": "lean_startup",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "TypeScript",
+            "Vercel",
+            "Supabase",
+            "Linear"
+          ],
+          "constraint_misses": [
+            "2 weeks"
+          ],
+          "constraint_coverage": 0.8,
+          "cited_url_count": 5,
+          "valid_cited_url_count": 5,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 72.562,
+          "input_tokens": 26209,
+          "output_tokens": 10486,
+          "total_tokens": 36695,
+          "estimated_cost_usd": 0.007864
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 8,
+          "supported_claims": 6,
+          "citation_precision": 0.75,
+          "unsupported_claims": [
+            "The AI SDK documentation describes a TypeScript toolkit for AI applications and agents.",
+            "The AI SDK documentation supports the specific claim that it documents multi-step tool calls."
+          ],
+          "missing_client_constraints": [
+            "The report does not explicitly account for the team size of three engineers when discussing implementation scope and delivery capacity. It does address minimal operational overhead and the two-week deadline."
+          ],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n\n**Primary: Vercel AI SDK** for the application and tool-calling layer. Its documentation describes a TypeScript toolkit for AI applications and agents, and documents tool calling, including multi-step calls. That makes it a plausible fit for the MVP\u2019s support-answering flow and an application-defined tool for ticket creation. The supplied sources do not verify a ready-made Linear integration, so the Linear tool\u2019s implementation and behavior must be tested. [AI SDK by Vercel](https://ai-sdk.dev/docs/introduction) \u00b7 [Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling)\n\nUse the existing **Supabase and pgvector** setup as the retrieval component: Supabase documents storing embeddings and performing vector similarity search, including a RAG example that applies Row Level Security. [pgvector: Embeddings and vector similarity](https://supabase.com/docs/guides/database/extensions/pgvector) \u00b7 [RAG with Permissions | Supabase Docs](https://supabase.com/docs/guides/ai/rag-with-permissions)\n\nThis recommendation fits the stated TypeScript, Next.js, Vercel, Supabase, and pgvector stack while keeping the MVP focused on existing services, which supports the team\u2019s goal of minimal operational overhead without assuming a particular operational burden. The **delivery target remains the client\u2019s two-week MVP deadline**; scope the initial release narrowly to product-documentation answers and a tested Linear-ticket flow. Low token costs are a requirement, but no budget amount or latency target was supplied, so measure both during the build rather than assume a threshold. No compliance constraints or HITL thresholds were supplied; define whether ticket creation requires review before enabling it for users.\n\n**Alternatives:** No second agent/application framework is supported by the supplied comparison evidence. Supabase pgvector is a complementary retrieval component, not a substitute recommendation for the application/tool-calling layer.\n\n## Framework comparison\n\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| Vercel AI SDK | 8/10 (editorial fit judgment; based on stack alignment and documented tool-calling capabilities, not a source-reported benchmark) | TypeScript/Next.js/Vercel MVP needing model-driven tool calls; pair with the existing Supabase/pgvector retrieval setup. | Supplied evidence does not establish built-in RAG or a ready-made Linear integration; retrieval and ticket creation need implementation and testing. |\n| Supabase pgvector | N/A (complement, not scored as an agent framework) | Storing embeddings and retrieving document sections through vector similarity search in the existing Supabase setup. | The supplied documentation supports vector storage and search; it does not establish the application/tool-calling capabilities needed for the whole copilot. |\n\n## Sources\n\n- **[AI SDK by Vercel](https://ai-sdk.dev/docs/introduction)** - Supports describing the SDK as a TypeScript toolkit for AI applications and agents, with multiple model-provider support.\n- **[Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling)** - Supports tool calling and multi-step calls; relevant to implementing an application-defined ticket tool.\n- **[AI SDK | Vercel Documentation](https://vercel.com/docs/ai-sdk)** - Supports the documented capabilities of tools, structured output, streaming, and framework support.\n- **[pgvector: Embeddings and vector similarity](https://supabase.com/docs/guides/database/extensions/pgvector)** - Supports using Supabase/Postgres for embedding storage and vector similarity search.\n- **[RAG with Permissions | Supabase Docs](https://supabase.com/docs/guides/ai/rag-with-permissions)** - Supports the documented example of permission-aware retrieval using Postgres Row Level Security.\n\n## Risks\n\n- **Risk:** Documentation retrieval may not return relevant or sufficient passages for common support questions.\n  - **Impact:** High\n  - **Mitigation:** Test representative product questions against the actual documentation, inspect retrieved passages, and refine chunking and retrieval before release.\n- **Risk:** Linear ticket creation may be unreliable or create tickets without adequate user confirmation.\n  - **Impact:** High\n  - **Mitigation:** Treat ticket creation as an application-defined tool; test its end-to-end behavior and decide before launch which requests require human review. The supplied sources do not verify Linear API implementation details.\n- **Risk:** Low token costs may conflict with answer quality or the team\u2019s chosen model.\n  - **Impact:** Medium\n  - **Mitigation:** Track token usage and cost per test interaction; compare configurations using the same support-question set and choose an explicit budget threshold before launch.\n- **Risk:** The two-week delivery deadline may be threatened by expanding scope beyond documentation answers and a basic ticket flow.\n  - **Impact:** High\n  - **Mitigation:** Keep the MVP to those two workflows, use the existing stack, and defer unrequested features.\n- **Risk:** HITL thresholds, latency limits, and compliance requirements are unspecified, making launch acceptance criteria incomplete.\n  - **Impact:** Medium\n  - **Mitigation:** Confirm these with the client during the MVP build; record review rules for ticket creation and measure response latency before release.\n\n## PoC metrics\n\nRun the validation **within the two-week MVP delivery window**, not as an additional 2\u20134-week phase. The targets below are proposed acceptance criteria; the client supplied no numeric latency or token budget.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| MVP delivery | Documentation-answering and Linear-ticket workflows usable by the end of week two. | Track completion against a checklist covering retrieval, answer flow, ticket flow, and deployment in the existing stack. |\n| Documentation answer quality | At least 8/10 representative product questions receive an answer supported by retrieved documentation, with unsupported answers flagged rather than presented as certain. | Prepare a small, client-approved question set; review each answer and its retrieved passages. |\n| Ticket creation | All approved test requests create the expected Linear ticket, with no duplicate tickets in the test run. | Run agreed ticket scenarios end to end and compare created tickets with expected fields and counts. |\n| Human review behavior | Every ticket scenario designated for review pauses for that review before ticket creation. | Agree on review-required cases with the client and test each one; thresholds are currently unspecified. |\n| Latency | Record end-to-end response time for every test question; agree a numeric limit with the client before release. | Measure from request submission to completed answer in the deployed MVP and report median and slowest observed time. |\n| Token cost | Record token usage and estimated cost per interaction; agree a numeric budget with the client before release. | Log usage for the same representative question set and summarize per-interaction and total test cost.",
+        "sources_used": [
+          {
+            "title": "Tool Calling",
+            "url": "https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling",
+            "summary": "Official documentation for defining tools and running tool calls, including multi-step calls with stopWhen.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI SDK by Vercel",
+            "url": "https://ai-sdk.dev/docs/introduction",
+            "summary": "Introduction to Vercel's TypeScript toolkit for AI applications and agents, with Core, UI, and harness surfaces and support for multiple model providers.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI SDK | Vercel Documentation",
+            "url": "https://vercel.com/docs/ai-sdk",
+            "summary": "Vercel documentation describing a TypeScript library for AI applications and agents, including tools, structured output, streaming, and framework support.",
+            "has_excerpt": true
+          },
+          {
+            "title": "tool",
+            "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/tool",
+            "summary": "Reference entry for the tool helper, described as inferring tool input and execution-method types in TypeScript.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Vercel AI SDK",
+            "url": "https://ai-sdk.dev/",
+            "summary": "Search result describes a unified TypeScript SDK with streaming, fallbacks, and multi-model support.",
+            "has_excerpt": true
+          },
+          {
+            "title": "pgvector: Embeddings and vector similarity",
+            "url": "https://supabase.com/docs/guides/database/extensions/pgvector",
+            "summary": "Supabase documentation explains pgvector setup, embedding storage, and vector similarity search for RAG.",
+            "has_excerpt": true
+          },
+          {
+            "title": "RAG with Permissions | Supabase Docs",
+            "url": "https://supabase.com/docs/guides/ai/rag-with-permissions",
+            "summary": "Supabase documents permission-aware retrieval by applying Postgres Row Level Security to vector-backed document sections.",
+            "has_excerpt": true
+          },
+          {
+            "title": "supavec/supabase-ai: TypeScript SDK for building RAG ...",
+            "url": "https://github.com/supavec/supabase-ai",
+            "summary": "Search result describes a TypeScript SDK for Supabase and pgvector RAG, including semantic search, OpenAI embeddings, and LangChain support.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Building a Production-Ready RAG System with Supabase and ...",
+            "url": "https://aidevguy.com/blog/rag-supabase-typescript",
+            "summary": "Search result describes a TypeScript RAG system using Supabase for vector storage.",
+            "has_excerpt": false
+          },
+          {
+            "title": "RAG with PostgreSQL and pgvector: A Build in TypeScript",
+            "url": "https://www.clouddna.at/en/knowledge/rag-postgres-pgvector",
+            "summary": "Search result describes splitting documents into passages, storing vectors with pgvector, and retrieving matching passages.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Issues \u2013 Linear Docs",
+            "url": "https://linear.app/docs/creating-issues",
+            "summary": "Explains Linear issues and user-facing issue creation methods; excerpt does not document API-based creation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Linear Developers",
+            "url": "https://linear.app/developers",
+            "summary": "Linear developer resources include GraphQL API documentation, authentication, AI agent guidance, and a strongly typed TypeScript SDK.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "hitl-01",
+        "archetype": "multi_agent_hitl",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "Datadog",
+            "GitHub",
+            "Slack",
+            "approval"
+          ],
+          "constraint_misses": [
+            "AWS"
+          ],
+          "constraint_coverage": 0.8333,
+          "cited_url_count": 4,
+          "valid_cited_url_count": 4,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 67.394,
+          "input_tokens": 33263,
+          "output_tokens": 11422,
+          "total_tokens": 44685,
+          "estimated_cost_usd": 0.009037
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 6,
+          "supported_claims": 5,
+          "citation_precision": 0.8333,
+          "unsupported_claims": [
+            "The claim that LangGraph is the strongest fit for the complete incident workflow is not entailed by the cited excerpt; the evidence supports workflow state and human review, not the named data-source integrations or runbook capabilities."
+          ],
+          "missing_client_constraints": [],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n\n**Primary: LangGraph (8/10).** It is the strongest evidence-backed fit for a controlled incident workflow: query Datadog logs and Prometheus metrics, check recent GitHub deployments, propose a runbook, and pause before any production rollback or pod restart. LangGraph documents interruption for human review and resumption, along with checkpoint persistence and recovery. Use a persistent checkpointer for runs that need to survive process restarts; in-memory checkpoints are not durable across restarts. These capabilities do **not** establish Slack approval delivery or ready-made Datadog, Prometheus, GitHub, or Slack integrations, so validate or implement those separately. ([checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers), [persistence](https://docs.langchain.com/oss/python/langgraph/persistence))\n\n**Alternative: LangChain agents with LangGraph persistence (7/10).** Consider this if the team wants approval attached directly to selected tool calls: the documented middleware can pause a configured call for a human decision, and interrupted runs can resume using LangGraph persistence. The supplied evidence does not establish Slack delivery or the requested service integrations. ([human-in-the-loop](https://docs.langchain.com/oss/python/langchain/human-in-the-loop))\n\nThe client\u2019s 7-person SRE/Python team makes implementation and ongoing maintenance effort a selection criterion, not an assumed framework advantage: compare the effort to build and operate the integrations, approval path, and durable workflow during the PoC. EKS deployment details, latency targets, and budget limits were not supplied, so validate EKS operation and agree measurable latency and cost bounds before selecting for production. No compliance or security constraints were supplied; confirm those requirements with the client rather than assume they are absent.\n\n## Framework comparison\n\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 8/10 | Controlled, multi-step incident workflow with durable state and a human review point before production actions. | Slack approval delivery, named service integrations, and EKS deployment specifics need validation or implementation. |\n| LangChain agents with LangGraph persistence | 7/10 | Agent-centered workflow where selected tool calls need human review, edits, or rejection before continuation. | Slack delivery, named service integrations, and broader production deployment details are not established by the supplied evidence. |\n| Strands Agents | 6/10 | Not recommended on this evidence set; available verified evidence is insufficient to establish fit for the required approval and workflow needs. | Required approval path, persistence, workflow orchestration, and named integrations are not established by verified excerpts. |\n| Pydantic AI | 5/10 | Typed Python agent work where durable execution, evaluation, or OpenTelemetry instrumentation are priorities. | The supplied evidence does not establish the required approval path or named service integrations. |\n\n## Sources\n\n- **[Checkpointers - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/checkpointers)** - Supports LangGraph checkpointing, human review, interruption, resumption, and recovery.\n- **[Persistence - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/persistence)** - Supports thread-scoped checkpoint persistence and documented production persistence options.\n- **[Human-in-the-loop - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)** - Supports pausing configured tool calls for human decisions and continuing after review.\n- **[Pydantic AI Docs](https://pydantic.dev/docs/ai/overview)** - Supports the comparison\u2019s description of typed Python agents, durable execution contexts, evaluation, graph control flow, and OpenTelemetry instrumentation.\n\n## Risks\n\n- **Risk:** Slack approval delivery and identity/decision capture are not established by the supplied framework evidence.\n  - **Impact:** High\n  - **Mitigation:** In the PoC, implement or validate the Slack approval path end to end; record the approver, decision, and associated incident before allowing a production action.\n- **Risk:** Datadog, Prometheus, and GitHub integrations are not established as built-in capabilities by the supplied evidence.\n  - **Impact:** High\n  - **Mitigation:** Test each required query and deployment lookup using the client\u2019s actual access and data; document integration ownership and failure behavior.\n- **Risk:** A production rollback or pod restart could occur without the required human approval if the action gate is bypassed or misconfigured.\n  - **Impact:** High\n  - **Mitigation:** Make approval a mandatory gate for both action types and test rejection, timeout, duplicate approval, and attempted bypass cases.\n- **Risk:** EKS operation, recovery behavior, and latency or cost fit are not established for this client by the supplied evidence.\n  - **Impact:** Medium\n  - **Mitigation:** Deploy the PoC in the intended EKS environment, test restart/recovery with persistent state, and agree latency and budget limits before testing.\n\n## PoC metrics\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Approval enforcement for production rollbacks and pod restarts | 100% of attempted actions are blocked until an explicit human approval; rejected actions never execute. | Exercise approved, rejected, timed-out, duplicate, and bypass-attempt scenarios; inspect action logs and resulting production-action records. |\n| Slack approval flow completion | 100% of test incidents requiring approval reach the designated human decision path and record a decision before continuation. | Run test incidents through Slack; reconcile each request, decision, and resumed or rejected workflow. |\n| Required data-source task completion | All PoC scenarios query Datadog logs and Prometheus metrics and check recent GitHub deployments, with results traceable to the incident run. | Use a fixed scenario set; verify each expected query or lookup and its recorded result. |\n| Workflow recovery after interruption | Every tested interrupted run resumes from persisted state without repeating an already completed production action. | Interrupt PoC runs at defined steps, restart the worker or process, then compare resumed state and action records. |\n| Latency and operating cost | Establish a client-approved latency target and PoC cost cap before testing; remain within both. | Measure end-to-end time per scenario and record infrastructure and service costs during the PoC; compare with the agreed limits. |\n| Team implementation and maintenance effort | Complete the agreed PoC scope within a team-approved effort limit for the 7-person SRE/Python team. | Track engineering time for integrations, approval handling, deployment, tests, and ongoing operational tasks; review with the team at PoC close. |",
+        "sources_used": [
+          {
+            "title": "Checkpointers - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+            "summary": "Explains LangGraph checkpointers for saving graph state, resuming execution, human review, memory, time travel, and fault recovery.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human-in-the-loop - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+            "summary": "Describes middleware that pauses agent tool calls for human review and continues according to a human decision.",
+            "has_excerpt": true
+          },
+          {
+            "title": "langgraph.checkpoint",
+            "url": "https://reference.langchain.com/python/langgraph.checkpoint",
+            "summary": "Reference for the LangGraph checkpointer interface and its graph-state persistence role.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Persistence - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "summary": "Documents thread-scoped checkpoint persistence and cross-thread stores, including production persistence options.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph Human Approval Integration Docs",
+            "url": "https://contro1.com/docs/langgraph-human-approval",
+            "summary": "Search-result description says it covers pausing LangGraph for approvals, routing review through CENTCOM, and resuming with signed decisions; no page excerpt was provided.",
+            "has_excerpt": false
+          },
+          {
+            "title": "pydantic/pydantic-ai: How Python does AI. Agents, realtime ...",
+            "url": "https://github.com/pydantic/pydantic-ai",
+            "summary": "The Pydantic AI repository describes a typed, extensible Python agent SDK, with persistence, OpenTelemetry instrumentation, and separate Harness, Evals, and Graph packages.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Documentation for pydantic-ai",
+            "url": "https://gist.github.com/szeyu/e7c92f16ea721ba9ffbe472a127006f1",
+            "summary": "A third-party summary of Pydantic AI\u2019s repository and documentation structure, including Python examples and documentation areas for tools, streaming, RAG, and message history.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/overview",
+            "summary": "Official overview describes Pydantic AI as a typed Python agent SDK and mentions durable execution contexts, Harness persistence, evaluation, graph control flow, and OpenTelemetry instrumentation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "pydantic-ai-docs.md",
+            "url": "https://github.com/pydantic/pydantic-ai/blob/main/docs/harness/pydantic-ai-docs.md",
+            "summary": "Repository page summary describes a tool that retrieves Pydantic AI documentation by topic.",
+            "has_excerpt": false
+          },
+          {
+            "title": "anandtopu/pydantic-ai-practice: This repository is a ...",
+            "url": "https://github.com/anandtopu/pydantic-ai-practice",
+            "summary": "A third-party practice repository is described as a runnable PydanticAI tutorial and mentions deferred tool approvals.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Approve before your agent acts",
+            "url": "https://strandsagents.com/docs/user-guide/sdk/agents/approve-before-acting",
+            "summary": "Official guide explains gating risky tool calls with a human approval intervention and shows Python, TypeScript, and Rust examples.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Python Quickstart",
+            "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python",
+            "summary": "Official quickstart covers installing and running the Python SDK, model-provider options, and tool setup.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "rag-01",
+        "archetype": "rag_with_client_docs",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "PostgreSQL",
+            "$500",
+            "PCI-DSS",
+            "SOC 2",
+            "AWS",
+            "25 seconds"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 9,
+          "valid_cited_url_count": 9,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 73.953,
+          "input_tokens": 37286,
+          "output_tokens": 12748,
+          "total_tokens": 50034,
+          "estimated_cost_usd": 0.010103
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 9,
+          "supported_claims": 8,
+          "citation_precision": 0.8889,
+          "unsupported_claims": [
+            "The Pydantic AI production-guidance source is described as covering crash recovery, conversation state, cost limits, and provider failover; those topics are not established by the supplied excerpt."
+          ],
+          "missing_client_constraints": [],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n**Primary: LangGraph.** FinPulse\u2019s defining workflow requirement is pausing a refund or dispute submission above $500 for explicit compliance approval, then resuming hours later. LangGraph documents checkpointed graph execution that can be interrupted for review and resumed, and its production persistence documentation names PostgreSQL-backed options. Those capabilities make it the strongest fit in the supplied comparison for evaluating this workflow; they do **not** establish that the full security, audit, integration, latency, or cost requirements are met.\n\nFor the five Python/TypeScript engineers and one DevOps engineer, with no dedicated ML infrastructure team, keep the PoC narrow: use a persistent checkpointer, avoid in-memory persistence for work that must survive restarts, and measure the operational work required. The provided sources do not establish the effort or ongoing burden of operating this setup.\n\n**Alternatives:** **Pydantic AI** is a credible alternative if FinPulse prefers typed Python agent development. Its documentation describes deferred approval workflows and later resumption, but durable waits depend on an execution engine; the supplied evidence does not establish a specific engine configuration for FinPulse\u2019s hours-long approval waits. **Haystack** can remain an option for further evaluation, but the supplied evidence is insufficient to recommend it for this workflow.\n\nTreat the following as hard acceptance criteria, not assumed framework capabilities:\n- **Stack and hosting:** Evaluate integration with Python 3.12, FastAPI, PostgreSQL 16, Redis, Kafka, and the existing AWS us-east-1 EKS/RDS environment. Confirm the actual deployment and operational model in the PoC.\n- **Security and compliance:** Keep raw PAN/CVV within the AWS VPC, redact PII before external LLM calls, and validate PCI-DSS scope isolation and SOC 2 Type II controls. The framework evidence does not establish these outcomes.\n- **HITL and audit:** Verify that every action above $500 pauses for explicit analyst approval, resumes cleanly hours later, and produces the required immutable trail of tool calls, retrieved documents, and approval decisions.\n- **Latency and budget:** Measure p95 triage latency below 25 seconds, excluding human wait time, and keep monthly LLM spend within the $2,500 cap.\n\n## Framework comparison\n| Framework | Score | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | Not scored | The supplied comparison identifies checkpointed interruption, later resumption, and PostgreSQL persistence options as the strongest match for the approval workflow. | FinPulse must validate durable persistence and separately meet its security, audit, integration, latency, and budget requirements. |\n| Pydantic AI | Not scored | Python agent development with documented deferred approval and later resumption. | Durable wait behavior depends on an execution engine; a suitable configuration for FinPulse is not established by the supplied evidence. |\n| Haystack | Not scored | Further evaluation only; the supplied evidence is insufficient to assess fit for FinPulse\u2019s long-running approval workflow. | Insufficient verified evidence in the supplied material to assess the requirements central to this decision. |\n\n*Scores are omitted because the supplied comparison scores have no stated scoring method.*\n\n## Sources\n- **[Persistence - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/persistence)** - Supports LangGraph persistence guidance and the production persistence options referenced in the supplied research.\n- **[Checkpointers - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/checkpointers)** - Supports checkpointing graph state and its use in human approval and resumption.\n- **[LangGraph overview - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/overview)** - Describes LangGraph as a runtime for stateful, long-running workflows.\n- **[Pydantic AI Docs](https://pydantic.dev/docs/ai/overview)** - Supports the typed Python agent framework description.\n- **[pydantic_ai.tools | Pydantic AI API Docs](https://pydantic.dev/docs/ai/api/pydantic-ai/tools)** - Supports the description of durable-run context and waiting for external events such as approvals.\n- **[Going to Production | Pydantic AI Docs](https://pydantic.dev/docs/ai/production)** - Supports the note that production guidance covers deployment, crash recovery, human approval, conversation state, cost limits, provider failover, and tracing.\n- **[fintech_platform_rfp.md, chunk 1](doc://fintech_platform_rfp.md#chunk-1)** - Client-provided stack, hosting, and team constraints.\n- **[fintech_platform_rfp.md, chunk 2](doc://fintech_platform_rfp.md#chunk-2)** - Client-provided dispute workflow and above-$500 approval requirement.\n- **[fintech_platform_rfp.md, chunk 3](doc://fintech_platform_rfp.md#chunk-3)** - Client-provided security, compliance, audit, latency, and budget constraints.\n\n## Risks\n- **Risk:** Checkpoint persistence may not be configured or operated durably enough for an approval wait lasting hours.\n  - **Impact:** High\n  - **Mitigation:** In the PoC, use persistent storage rather than in-memory persistence; test process restart, delayed approval, and resume behavior for the same workflow.\n- **Risk:** Tool calls, retrieved evidence, and approval decisions may not meet the required immutable audit trail.\n  - **Impact:** High\n  - **Mitigation:** Define and test an append-only audit design that records each required event; validate access controls and retention against SOC 2 Type II and PCI-DSS scope-isolation requirements.\n- **Risk:** PAN/CVV or unredacted PII could reach an external LLM call.\n  - **Impact:** High\n  - **Mitigation:** Test redaction and routing using representative sensitive-data cases; verify raw PAN/CVV stays within the AWS VPC and document the resulting data flow for PCI-DSS scope review.\n- **Risk:** The small team may incur more operational burden than it can support, particularly for durable persistence and workflow recovery.\n  - **Impact:** Medium\n  - **Mitigation:** Have the five Python/TypeScript engineers and one DevOps engineer operate the PoC; record setup, deployment, recovery, and on-call tasks, and reject an operating model that requires unsupported dedicated ML infrastructure.\n- **Risk:** Evidence retrieval or model calls may exceed latency or LLM spend limits.\n  - **Impact:** High\n  - **Mitigation:** Measure end-to-end triage latency excluding human wait time, track model spend per case and monthly projection, and test representative dispute volumes against the client\u2019s limits.\n\n## PoC metrics\nRun a 2\u20134 week PoC with representative dispute cases and approval waits.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Above-$500 approval gate | 100% of test refunds or dispute submissions above $500 pause for explicit compliance analyst approval; no action executes before approval. | Exercise above- and below-threshold cases; inspect workflow state and tool-call records. |\n| Delayed approval resumption | 100% of approved test cases resume the correct workflow after waits of several hours, including after a process restart. | Pause cases, restart the service, approve later, and verify the resumed case and resulting actions. |\n| Audit completeness and immutability | Every test tool call, retrieved document, and human approval decision is recorded; verify records cannot be altered through the application\u2019s normal paths. | Reconcile workflow events against audit records and test application-level update/delete attempts. Review results against SOC 2 Type II and PCI-DSS scope-isolation requirements. |\n| Sensitive-data handling | No raw PAN/CVV leaves the AWS VPC; PII is redacted before external LLM calls. | Use controlled test fixtures and inspect outbound-call payloads and network/data-flow evidence. |\n| Triage latency | p95 below 25 seconds, excluding human wait time. | Measure request-to-draft completion across representative cases using traced timestamps. |\n| LLM spend | Projected monthly LLM spend at or below $2,500. | Record usage and cost per case during the PoC; project against expected monthly volume. |\n| Evidence retrieval and response quality | Agree pass criteria before testing for retrieving relevant evidence from PostgreSQL, Confluence runbooks, and Stripe webhook logs and correctly classifying reason codes. | Run a labeled case set; measure retrieval coverage and classification results against the agreed criteria. |\n| Operational fit | PoC deployment and recovery are manageable by the existing team without a dedicated ML infrastructure team. | Track engineering and DevOps time, setup steps, restart/recovery work, and unresolved operational tasks. |",
+        "sources_used": [
+          {
+            "title": "Persistence - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "summary": "Explains LangGraph checkpointers for thread-scoped state and stores for cross-thread data; notes production persistence options.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Checkpointers - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+            "summary": "Describes checkpointing graph state by thread and its role in human approval, resumption, memory, time travel, and fault-tolerant execution.",
+            "has_excerpt": true
+          },
+          {
+            "title": "langgraph.checkpoint",
+            "url": "https://reference.langchain.com/python/langgraph.checkpoint",
+            "summary": "Reference summary says checkpointers save graph state at every superstep and support human-in-the-loop and memory.",
+            "has_excerpt": false
+          },
+          {
+            "title": "LangGraph Deep Agents Human-in-the-Loop Tool Approvals",
+            "url": "https://vadim.blog/langgraph-deep-agents-human-in-the-loop",
+            "summary": "Search result states asynchronous human review needs a durable checkpointer and points to LangGraph persistence guidance.",
+            "has_excerpt": false
+          },
+          {
+            "title": "LangGraph overview - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+            "summary": "Presents LangGraph as a low-level orchestration runtime for stateful, long-running workflows, including persistence, human-in-the-loop, and streaming.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/overview",
+            "summary": "Overview of Pydantic AI and related packages, including typed Python agents, persistence capabilities, evaluation, and OpenTelemetry instrumentation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "pydantic_ai.tools | Pydantic AI API Docs",
+            "url": "https://pydantic.dev/docs/ai/api/pydantic-ai/tools",
+            "summary": "API documentation describing durable-run context and waiting for external events such as approvals.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Going to Production | Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/production",
+            "summary": "Production guidance covering deployment, crash recovery, human approval, conversation state, cost limits, provider failover, and tracing.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Tracing PydanticAI | Databricks on Google Cloud",
+            "url": "https://docs.databricks.com/gcp/en/mlflow3/genai/tracing/integrations/pydantic-ai",
+            "summary": "Databricks documentation page whose search-result summary describes an example using PydanticAI with MLflow tracing enabled.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Advanced Tool Features | Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced",
+            "summary": "Documentation search result states that ApprovalRequiredToolset enforces approval when a tool is called.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Deployment",
+            "url": "https://docs.haystack.deepset.ai/docs/deployment",
+            "summary": "Haystack deployment guidance covers Docker, Kubernetes, Ray, serverless options, and serving pipelines through Hayhooks REST endpoints.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Get Started | Haystack Documentation",
+            "url": "https://docs.haystack.deepset.ai/docs/get-started",
+            "summary": "Haystack's getting-started guide demonstrates installation, a Python RAG pipeline, and a tool-calling Agent.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "clarify-01",
+        "archetype": "underspecified_clarification",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": true,
+          "interrupt_triggered": true,
+          "interrupt_matched": true,
+          "sections_found": [],
+          "sections_score": 1.0,
+          "constraint_hits": [],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 1.33,
+          "input_tokens": 426,
+          "output_tokens": 114,
+          "total_tokens": 540,
+          "estimated_cost_usd": 0.0001
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "",
+        "sources_used": [],
+        "error": null
+      }
+    ]
+  }
+}

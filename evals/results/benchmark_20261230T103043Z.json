@@ -1,0 +1,556 @@
+{
+  "timestamp_utc": "20261230T103043Z",
+  "dataset": "/Users/mac/Development/MyProjects/AgentBridge/evals/dataset.json",
+  "case_count": 5,
+  "judge_model": null,
+  "summaries": [
+    {
+      "variant": "v2-fast",
+      "total_cases": 5,
+      "report_cases": 4,
+      "interrupt_cases": 1,
+      "interrupt_accuracy": 1.0,
+      "mean_quality_score": null,
+      "mean_citation_precision": null,
+      "mean_effective_citations": null,
+      "mean_constraint_coverage": 0.95,
+      "mean_valid_citation_rate": 1.0,
+      "mean_sections_score": 1.0,
+      "p50_latency_seconds": 66.371,
+      "p95_latency_seconds": 72.017,
+      "mean_total_tokens": 37198.6,
+      "mean_cost_usd": 0.00744
+    }
+  ],
+  "results": {
+    "v2-fast": [
+      {
+        "case_id": "reg-01",
+        "archetype": "regulated_enterprise",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "PostgreSQL",
+            "human",
+            "audit",
+            "GDPR"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 6,
+          "valid_cited_url_count": 6,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 70.306,
+          "input_tokens": 36318,
+          "output_tokens": 12123,
+          "total_tokens": 48441,
+          "estimated_cost_usd": 0.009693
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 9,
+          "supported_claims": 8,
+          "citation_precision": 0.8889,
+          "unsupported_claims": [],
+          "missing_client_constraints": [],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n\n**Primary: LangGraph.** It is the strongest *provisional* fit in the supplied comparison for this **regulated European bank**\u2019s KYC workflow: the evidence documents Python human-review interrupts for approval, rejection, or editing, plus checkpointed graph-state snapshots and resumption after human updates. Those capabilities align with **\u201cHuman compliance approval is mandatory\u201d** and the need to pause and resume a review workflow. Checkpoints organize snapshots into threads; confirm the operational details needed for the bank\u2019s implementation before relying on them. [Checkpointers - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/checkpointers) [Human-in-the-Loop - Frontend](https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop)\n\n**Alternative 1: LlamaIndex Workflows.** The supplied Python documentation describes pausing for human input, accepting a response, saving and restoring workflow context, and resuming. Consider it if that event-driven workflow model fits the implementation and the team verifies the bank\u2019s deployment and compliance requirements. [Human in the Loop - LlamaParse documentation](https://developers.llamaindex.ai/python/llamaagents/workflows/human_in_the_loop) [Human in the loop - LlamaParse documentation](https://developers.llamaindex.ai/python/framework/understanding/agent/human_in_the_loop)\n\n**Alternative 2: PydanticAI with Restate.** The supplied example shows a PydanticAI tool requesting human review and waiting for an approval result; a separate example documents a three-hour timeout. This is a possible approval pattern, but the evidence does not establish the bank\u2019s other deployment or compliance requirements. [human_approval_agent.py](https://github.com/restatedev/ai-examples/blob/main/pydantic-ai/tour-of-agents/app/human_approval_agent.py) [human_approval_agent_with_ti...](https://github.com/restatedev/ai-examples/blob/main/pydantic-ai/tour-of-agents/app/human_approval_agent_with_timeout.py)\n\n**Constraint check \u2014 verified vs. PoC validation required:**\n\n- **Company and workflow:** The client is a **Regulated European bank** with **1,200 employees**, selecting a framework for **KYC document verification**. The supplied evidence supports human-review and resumable-workflow patterns, but does **not** establish KYC document verification capability. Validate document-processing behavior in the PoC.\n- **Tech stack and team:** The client uses **Python**, **PostgreSQL**, and a **6-person Python platform team**. Python workflow or agent examples are documented for the candidates; the evidence does not establish PostgreSQL integration details or implementation effort for this team. Validate both.\n- **Hosting:** The required deployment is a **Private AWS VPC**. Suitability for that hosting is unestablished for all candidates in the supplied evidence; verify deployment, data flow, and operations before selection.\n- **Data sources and integrations:** The workflow uses **Internal PostgreSQL**, **Sanction lists through REST APIs**, and **REST APIs**. Framework-specific support for these sources and integrations is unestablished; validate connectivity, access controls, and failure handling.\n- **Security and compliance:** The requirements are **Full audit logging** and **GDPR data-residency requirements**. The supplied evidence does not establish that any candidate provides full audit logging or GDPR data-residency guarantees. These require independent design and verification; framework checkpoints or workflow context should not be treated as proof of audit compliance.\n- **Human review:** **Human compliance approval is mandatory**, alongside **Full audit logging**. Human-review patterns are documented for all three candidates; whether the implementation meets the bank\u2019s approval process and audit obligations requires PoC and compliance validation.\n- **Latency and budget:** The client supplied no latency or budget limits (**\u201clatency_or_budget\u201d: []**). Fit against an SLA or budget therefore cannot be assessed until the bank sets those targets.\n\nScores and ordering below are the comparison\u2019s **provisional assessment**, not a ranking established by the source documents. The supplied comparison does not state a scoring method; interpret the scores only as relative assessments of documented human review and resumability alongside the evidence gaps for this client.\n\n## Framework comparison\n\n| Framework | Score (/25) | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 17.5/25 | Provisional first choice where documented human interrupts and checkpointed state/resumption fit the KYC approval workflow. | Full audit logging, GDPR data residency, Private AWS VPC suitability, KYC capability, and PostgreSQL/REST integration are unverified. |\n| LlamaIndex Workflows | 15/25 | Event-driven Python workflow with human input and saved/restored context for resumption. | Full audit logging, GDPR data-residency controls, Private AWS VPC suitability, and production fit for this workflow are unverified. |\n| PydanticAI with Restate | 12.5/25 | Approval-waiting pattern, with a separate example documenting a timeout. | Evidence is example-based; full audit logging, GDPR data residency, Private AWS VPC suitability, and required integrations are unverified. |\n\n## Sources\n\n- **[Checkpointers - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/checkpointers)** - Supported LangGraph checkpoint snapshots organized into threads, human review and resumption, and recovery/replay; the supplied facts also note the evidence gap for full audit logging and GDPR residency.\n- **[Human-in-the-Loop - Frontend](https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop)** - Supported LangGraph interrupts that expose pending actions for approval, rejection, or editing before resumption.\n- **[human_approval_agent.py](https://github.com/restatedev/ai-examples/blob/main/pydantic-ai/tour-of-agents/app/human_approval_agent.py)** - Supported the PydanticAI tool\u2019s request for human review and wait for an approval result via a Restate awakeable.\n- **[human_approval_agent_with_ti...](https://github.com/restatedev/ai-examples/blob/main/pydantic-ai/tour-of-agents/app/human_approval_agent_with_timeout.py)** - Supported the separate example\u2019s three-hour approval timeout.\n- **[Human in the Loop - LlamaParse documentation](https://developers.llamaindex.ai/python/llamaagents/workflows/human_in_the_loop)** - Supported Python workflow human-input events, streaming, and save/restore/resumption of workflow context.\n- **[Human in the loop - LlamaParse documentation](https://developers.llamaindex.ai/python/framework/understanding/agent/human_in_the_loop)** - Supported awaiting human confirmation and saving serialized workflow context to a database or file for later resumption.\n\n## Risks\n\n- **Risk:** KYC document verification itself, including the bank\u2019s required document checks, is not established by the framework evidence.\n  - **Impact:** High\n  - **Mitigation:** In the PoC, test representative KYC cases and require compliance reviewers to validate outputs before any production use.\n- **Risk:** The required **Private AWS VPC** hosting, **GDPR data-residency requirements**, and data handling are not verified for the selected framework or its surrounding services.\n  - **Impact:** High\n  - **Mitigation:** Have security and compliance review deployment and data flows in the VPC; verify residency requirements before processing bank data.\n- **Risk:** **Full audit logging** is required, but the supplied framework evidence does not establish that capability. Checkpointing or saved workflow context alone is not evidence of a complete audit trail.\n  - **Impact:** High\n  - **Mitigation:** Define required audit events with compliance, implement or integrate an audit mechanism if needed, and verify completeness and retrieval in the PoC.\n- **Risk:** **Internal PostgreSQL** and **Sanction lists through REST APIs** are required inputs, but framework-specific connector and integration behavior is unverified.\n  - **Impact:** Medium\n  - **Mitigation:** Prototype both data paths in the **Private AWS VPC** and validate access controls, error handling, and the data recorded for review.\n- **Risk:** A **6-person Python platform team** must deliver and operate the workflow, while no latency target, budget, or delivery timeline was supplied.\n  - **Impact:** Medium\n  - **Mitigation:** Time-box the PoC to 2\u20134 weeks, capture team effort and operational dependencies, and agree latency and budget targets before deciding on production readiness.\n\n## PoC metrics\n\nRun a **2\u20134 week** PoC. The client provided no latency SLA or budget target, so agree those thresholds with the bank before using them as acceptance criteria. Treat the compliance targets below as proposed checks for the stated goals, subject to compliance sign-off.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Mandatory human compliance approval | 100% of KYC cases requiring a compliance decision are held for human approval before completion. | Test approval, rejection, and edit paths; inspect workflow events and outcomes with compliance reviewers. |\n| Audit-event coverage | 100% of compliance-defined required events are recorded and retrievable for sampled cases. | Agree the required event list with compliance; reconcile sampled workflow cases against the audit records. |\n| GDPR data residency | Compliance confirms the PoC data flow and storage meet the bank\u2019s **GDPR data-residency requirements**. | Review deployment and data-flow records for the **Private AWS VPC** and obtain compliance sign-off. |\n| Required data-source paths | Demonstrate retrieval from **Internal PostgreSQL** and **Sanction lists through REST APIs** in the PoC; acceptance criteria for failures and access controls agreed with the team. | Exercise both paths with representative test cases and record success, errors, and access-control results. |\n| KYC verification usefulness | Compliance reviewers assess representative KYC document-verification cases and define an acceptable result threshold before the PoC is judged. | Review outputs against an agreed case set; record reviewer decisions and disagreements. |\n| Latency and budget | No client target supplied; set an agreed SLA and budget before using either as a pass/fail criterion. | Measure end-to-end case time and PoC delivery/operating cost; compare with the agreed limits. |\n| Team implementation effort | Record effort for the **6-person Python platform team**; no client effort target supplied. | Track engineering and operational time during the PoC and review with the platform team. |",
+        "sources_used": [
+          {
+            "title": "Checkpointers - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+            "summary": "Official LangGraph Python documentation describing graph-state checkpointing, thread persistence, human review, recovery, and replay/debugging capabilities.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human-in-the-Loop - Frontend",
+            "url": "https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop",
+            "summary": "Official documentation for pausing agent execution for human review, presenting approve/reject/edit options, and resuming after a decision.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph Human Approval Integration Docs",
+            "url": "https://contro1.com/docs/langgraph-human-approval",
+            "summary": "Third-party integration guide for routing LangGraph approval requests through Contro1, including signed decisions and action invocation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "checkpoints | langgraph",
+            "url": "https://reference.langchain.com/python/langgraph/checkpoints",
+            "summary": "Reference summary says LangGraph checkpoints persist agent state within and across interactions.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Add Human Approval to Your LangGraph Agent: Interrupts, ...",
+            "url": "https://www.sitepoint.com/add-human-approval-to-your-langgraph-agent-interrupts-risk-scoring-and-rollback",
+            "summary": "Search-result summary describes an article about adding human approval and risk scoring to a LangGraph agent.",
+            "has_excerpt": false
+          },
+          {
+            "title": "human_approval_agent.py",
+            "url": "https://github.com/restatedev/ai-examples/blob/main/pydantic-ai/tour-of-agents/app/human_approval_agent.py",
+            "summary": "Example combines a PydanticAI agent with Restate to request and await human approval for high-value insurance claims.",
+            "has_excerpt": true
+          },
+          {
+            "title": "human_approval_agent_with_ti...",
+            "url": "https://github.com/restatedev/ai-examples/blob/main/pydantic-ai/tour-of-agents/app/human_approval_agent_with_timeout.py",
+            "summary": "Example adds a three-hour approval timeout to a PydanticAI human-review workflow using Restate.",
+            "has_excerpt": true
+          },
+          {
+            "title": "sn159-compliance-and-audit-trails.py",
+            "url": "https://github.com/Steve-Publications/pydanticai-building-production-grade-ai-agents/blob/main/chapter-10-security-safety-and-guardrails/sn159-compliance-and-audit-trails.py",
+            "summary": "Python code sample from a book section titled Compliance and Audit Trails.",
+            "has_excerpt": true
+          },
+          {
+            "title": "awesome Pydantic-AI - vstorm-co",
+            "url": "https://github.com/vstorm-co/awesome-pydantic-ai",
+            "summary": "A community collection describing PydanticAI as a Python agent framework and listing human-in-the-loop approval workflows among related resources.",
+            "has_excerpt": true
+          },
+          {
+            "title": "sn157-compliance-and-audit-trails.py",
+            "url": "https://github.com/Steve-Publications/pydanticai-building-production-grade-ai-agents/blob/main/chapter-10-security-safety-and-guardrails/sn157-compliance-and-audit-trails.py",
+            "summary": "Code snippet from a book section titled Compliance and Audit Trails.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human in the Loop - LlamaParse documentation",
+            "url": "https://developers.llamaindex.ai/python/llamaagents/workflows/human_in_the_loop",
+            "summary": "Python workflow documentation describes pausing a workflow for human input, streaming the request event, and resuming from a stored context snapshot.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human in the loop - LlamaParse documentation",
+            "url": "https://developers.llamaindex.ai/python/framework/understanding/agent/human_in_the_loop",
+            "summary": "Python agent documentation shows tools awaiting human confirmation through workflow events and explains that serialized context can support later resumption.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "startup-01",
+        "archetype": "lean_startup",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "TypeScript",
+            "Vercel",
+            "Supabase",
+            "Linear"
+          ],
+          "constraint_misses": [
+            "2 weeks"
+          ],
+          "constraint_coverage": 0.8,
+          "cited_url_count": 8,
+          "valid_cited_url_count": 8,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 72.017,
+          "input_tokens": 35043,
+          "output_tokens": 12424,
+          "total_tokens": 47467,
+          "estimated_cost_usd": 0.009716
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 10,
+          "supported_claims": 9,
+          "citation_precision": 0.9,
+          "unsupported_claims": [
+            "The framework scores are comparison-result scores converted from /10 to /25 by multiplying by 2.5. The cited sources and supplied evidence do not include the underlying comparison result or scores."
+          ],
+          "missing_client_constraints": [],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n\n**Primary: Vercel AI SDK.** It is the clearest evidence-based fit for this seed-stage startup\u2019s **TypeScript, Next.js, and Vercel** stack: the SDK supports TypeScript and Next.js, schema-validated tools, multi-step tool calls, and streaming. Those capabilities map to the requested product-documentation answers and a tool for **creating Linear tickets**. The evidence does not establish that the SDK provides the documentation retrieval/RAG behavior itself, or that it integrates directly with **Supabase, pgvector, or Linear**; validate those pieces in the MVP rather than treating them as framework capabilities. Sources: [Vercel AI SDK documentation](https://vercel.com/docs/ai-sdk), [Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling).\n\nThis recommendation best matches the **three engineers**, **minimal operations overhead**, and **MVP target of two weeks** because the comparison favors using the existing app stack and keeping orchestration simple. That is a fit judgment, not a verified guarantee of implementation effort or operational burden. **Low token costs** are a requirement, but no supplied evidence compares framework token costs; measure usage with the chosen model and workflow. No latency target or numeric budget was provided. No security or compliance constraints were specified.\n\n**Alternatives:** **Mastra** is a reasonable alternative if structured workflows or human approval become important: its documented capabilities include schema-defined tools, Next.js integration, and workflows that can pause for approval and resume from stored state. Its Vercel deployment fit, Supabase/pgvector fit, and operational overhead are not established by the supplied evidence. [Mastra docs](https://mastra.ai/docs), [Agents](https://mastra.ai/docs/agents/overview), [repository](https://github.com/mastra-ai/mastra). **LangGraph** is an alternative if the copilot later needs stateful graph workflows, checkpoints, resumability, or human review; the supplied evidence does not establish its Vercel deployment fit or low operational overhead. [LangGraph overview](https://docs.langchain.com/oss/javascript/langgraph/overview).\n\n**Constraint status:** Verified by the supplied framework evidence: TypeScript and Next.js alignment for Vercel AI SDK; tool calling and streaming. Requires PoC validation: deployment on **Vercel** in this app, use with **Supabase** and **pgvector** for **Product documentation**, the **Linear** ticket-creation action, effort for **Three engineers** within the **MVP target of two weeks**, **Minimal operations overhead**, and **Low token costs**. The supplied evidence does not define a latency SLA, budget amount, or compliance requirements to validate.\n\n## Framework comparison\n\nScores below are the comparison result\u2019s scores converted from /10 to /25 (multiplied by 2.5). They are comparison judgments, not source-verified measurements or a source-provided scoring methodology.\n\n| Framework | Score (/25) | Best fit | Main trade-off |\n|---|---:|---|---|\n| Vercel AI SDK | 22.5 | Build a simple TypeScript/Next.js MVP on the existing Vercel stack, with tool calling and streaming. | Supabase/pgvector retrieval, Linear integration, persistent memory, approval flows, and operational overhead are not established by the supplied evidence. |\n| Mastra | 17.5 | TypeScript agent with schema-defined tools; consider if workflows or approval pauses are needed. | Vercel deployment fit, retrieval fit, and operational overhead are not established by the supplied evidence. |\n| LangGraph | 12.5 | Stateful graph workflows with checkpoints, resumability, and human review. | The supplied evidence does not establish Vercel deployment fit or low operational overhead; its stateful workflow capabilities are not a stated MVP need. |\n\n## Sources\n\n- **[AI SDK | Vercel Documentation](https://vercel.com/docs/ai-sdk)** - Supported TypeScript and Next.js fit, plus streaming and structured output.\n- **[Tool Calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling)** - Schema-defined tool inputs, execution options, and multi-step tool calling.\n- **[AI SDK by Vercel](https://ai-sdk.dev/docs/introduction)** - AI SDK surfaces, including UI hooks.\n- **[Automatic Tool Call Roundtrips with Vercel AI SDK](https://vercel.com/templates/next.js/ai-sdk-roundtrips)** - Next.js example of handling multiple tool steps.\n- **[Get started with Mastra | Mastra Docs](https://mastra.ai/docs)** - Mastra\u2019s TypeScript framework and schema-defined tools.\n- **[Agents | Mastra Docs](https://mastra.ai/docs/agents/overview)** - Agent tools, memory, structured responses, and workflow composition.\n- **[Mastra repository](https://github.com/mastra-ai/mastra)** - Workflow control flow, pause/resume, and stated integrations.\n- **[LangGraph overview - Docs by LangChain](https://docs.langchain.com/oss/javascript/langgraph/overview)** - JavaScript graph workflows, persistence, human review, streaming, and state.\n\n## Risks\n\n- **Risk:** The supplied evidence does not establish how product-documentation retrieval will connect to **Supabase** and **pgvector** in the existing **Next.js** app on **Vercel**.\n  - **Impact:** High\n  - **Mitigation:** Validate ingestion, retrieval, and answer generation against representative **Product documentation** in the MVP; keep retrieval implementation separate from the framework decision.\n\n- **Risk:** The framework evidence does not establish a direct **Linear** integration or the correctness and safety of ticket creation.\n  - **Impact:** High\n  - **Mitigation:** Implement and test the ticket-creation tool explicitly, validate its input schema, and verify the resulting ticket before enabling it for users.\n\n- **Risk:** **Three engineers** and **Minimal operations overhead** leave limited room for additional infrastructure or orchestration; deployment and operational effort for alternatives are not established by the supplied sources.\n  - **Impact:** Medium\n  - **Mitigation:** Keep the MVP on the existing TypeScript/Next.js/Vercel path and defer framework or infrastructure additions unless the MVP demonstrates a need.\n\n- **Risk:** **Low token costs** cannot be confirmed from the supplied framework evidence, and no numeric budget or latency target is specified.\n  - **Impact:** Medium\n  - **Mitigation:** Record tokens and response time for documentation answers and Linear actions during the MVP; set acceptance thresholds with the client before treating cost or latency as passed.\n\n## PoC metrics\n\nUse the **two-week MVP target** as the validation window, not a longer separate PoC. No numeric latency SLA or budget amount was provided, so establish baselines and agree numeric thresholds with the client rather than implying one is already specified.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| MVP delivery | Demonstrate documentation answers and Linear ticket creation within the **MVP target of two weeks**. | Track delivery against the two-week target; test both workflows end to end in the existing app. |\n| Documentation answer quality | Agree a representative set of **Product documentation** questions and a pass threshold before testing; meet that threshold. | Review answers against the source documentation and record correct, incorrect, and unsupported responses. |\n| Linear action correctness | Test the ticket-creation workflow with expected inputs and verify each resulting ticket. | Compare submitted inputs with the created Linear ticket fields and record failures. |\n| Stack and hosting fit | Validate the MVP on **TypeScript, Next.js, Vercel, Supabase, pgvector**, and the **Linear** action; confirm any unsupported integration work explicitly. | Run the deployed workflow and document which components work and what required custom implementation. |\n| Token usage and cost | Measure usage against the **Low token costs** goal; agree a numeric budget threshold with the client, since none was supplied. | Record tokens and model cost per tested documentation answer and Linear action; summarize the distribution. |\n| Latency | No latency target was supplied; measure the MVP baseline and agree a threshold if required. | Record end-to-end response time for each tested workflow. |\n| Operations burden | Validate against **Minimal operations overhead**; no numeric threshold was supplied. | Record deployment steps, recurring manual tasks, and failures requiring engineer intervention during the MVP. |",
+        "sources_used": [
+          {
+            "title": "Call Tools",
+            "url": "https://ai-sdk.dev/cookbook/next/call-tools",
+            "summary": "Cookbook page about calling tools with the AI SDK and Next.js.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Tool Calling",
+            "url": "https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling",
+            "summary": "Explains tool definitions and multi-step tool calling with AI SDK Core.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI SDK | Vercel Documentation",
+            "url": "https://vercel.com/docs/ai-sdk",
+            "summary": "Vercel documentation describing the AI SDK as a TypeScript toolkit for agents and AI applications, with tool calling, structured output, streaming, and framework support.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI SDK by Vercel",
+            "url": "https://ai-sdk.dev/docs/introduction",
+            "summary": "Introduction to the TypeScript AI SDK and its Core, UI, and Harnesses surfaces.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Automatic Tool Call Roundtrips with Vercel AI SDK",
+            "url": "https://vercel.com/templates/next.js/ai-sdk-roundtrips",
+            "summary": "Next.js example demonstrating automatic handling of multiple tool steps with streamText.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Get started with Mastra | Mastra Docs",
+            "url": "https://mastra.ai/docs",
+            "summary": "Official getting-started guide describes Mastra as a TypeScript framework and outlines project setup and tool/agent creation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Agents | Mastra Docs",
+            "url": "https://mastra.ai/docs/agents/overview",
+            "summary": "Official agent overview explains tools, optional memory, structured responses, and use in workflows or multi-agent systems.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Mastra: TypeScript AI Framework for Agents and Apps",
+            "url": "https://mastra.ai/",
+            "summary": "Search-result summary describes Mastra as an open-source TypeScript framework with agents, workflows, memory, and workspaces.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Build AI Agents With a Modern TypeScript Stack",
+            "url": "https://mastra.ai/ai-agent-framework",
+            "summary": "Search-result summary describes Mastra as an open-source TypeScript framework with agents, memory, tools, workflows, and evals.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Mastra is the modern TypeScript framework for AI-powered ...",
+            "url": "https://github.com/mastra-ai/mastra",
+            "summary": "Repository describes Mastra as a TypeScript framework, with agents, workflows, human-in-the-loop, context management, and deployment options.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph overview - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/javascript/langgraph/overview",
+            "summary": "Official JavaScript documentation describes LangGraph as a low-level runtime for long-running, stateful agents, with persistence, streaming, and human-in-the-loop capabilities.",
+            "has_excerpt": true
+          },
+          {
+            "title": "LangGraph: Agent Orchestration Framework for Reliable AI ...",
+            "url": "https://www.langchain.com/langgraph",
+            "summary": "LangChain product page describing LangGraph as an agent runtime and low-level orchestration framework.",
+            "has_excerpt": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "hitl-01",
+        "archetype": "multi_agent_hitl",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "Python",
+            "AWS",
+            "Datadog",
+            "GitHub",
+            "Slack",
+            "approval"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 10,
+          "valid_cited_url_count": 10,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 66.371,
+          "input_tokens": 36215,
+          "output_tokens": 12019,
+          "total_tokens": 48234,
+          "estimated_cost_usd": 0.009631
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 9,
+          "supported_claims": 7,
+          "citation_precision": 0.7778,
+          "unsupported_claims": [
+            "The framework scores and ranking (LangGraph 8/10, Pydantic AI 7/10, LlamaIndex Workflows 6/10) have no supporting source in the supplied materials.",
+            "The Pydantic AI deferred-tools claim that it can wait for approval and resume with returned results is not clearly entailed by the supplied excerpt for that URL. The API excerpt supports waiting for an external event such as approval, but does not substantiate the full deferred-tool/resumption wording."
+          ],
+          "missing_client_constraints": [],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n\n**Primary: LangGraph.** The supplied comparison ranks it first (8/10, normalized to 20/25); treat that ranking as a **provisional comparison judgment**, not a measured outcome. Its documented graph-state checkpointing, interruption for human review or approval, and resumption make it the best-supported fit for the incident-response workflow in the evidence provided. PostgresSaver is documented as a persistent checkpoint option. These facts support workflow design, but **do not establish that LangGraph provides Slack integration or implements the client\u2019s approval gate**.\n\n**Alternatives:**\n- **Pydantic AI** (7/10, normalized to 17.5/25): a typed Python agent SDK with deferred tools that can wait for approval and resume with returned results. Consider it if the team prefers that agent-SDK pattern; persistence behavior is less specified in the supplied evidence.\n- **LlamaIndex Workflows** (6/10, normalized to 15/25): supports pausing for human input and serializing/restoring workflow context. Consider it if event-driven workflow handling is preferred; the supplied evidence gives less detail about operational persistence and observability.\n\n**Fit against the client\u2019s exact constraints:** The client is a **Mid-market SaaS company building an incident response agent system**, with a **7-person SRE/Python team** and **Python** on **AWS EKS**. The requested workflow is to **\u201cQuery logs and metrics; check recent GitHub deployments; propose remediation runbooks\u201d** and **\u201cRequire Slack approval before any production rollback or pod restart.\u201d** The supplied evidence supports workflow pausing, approval, and resumption patterns for the frameworks, but does **not** establish built-in integrations for **Datadog logs**, **Prometheus metrics**, **Recent GitHub deployments**, or **Slack**. Their implementation and operation on **AWS EKS** require PoC validation. The Slack approval gate is a client requirement\u2014not a verified LangGraph capability\u2014and the PoC must verify that **every production rollback and pod restart is blocked until Slack approval**.\n\nThe client lists no **security constraints**, **compliance constraints**, or **latency_or_budget** values. Those requirements are therefore unspecified, not verified as irrelevant; confirm them before setting acceptance targets.\n\n## Framework comparison\n\nScores below are the supplied comparison scores converted from /10 to /25; they are provisional comparison judgments, not independently measured results.\n\n| Framework | Score (/25) | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 20 | Stateful incident workflows needing checkpointed interruption, approval, and resumption | Named service integrations and the Slack approval path are not established; checkpoint resumption requires a `thread_id`. |\n| Pydantic AI | 17.5 | Typed Python agent tools with deferred approval and resumed results | Named service integrations are not established; persistence details are less specified in the supplied evidence. |\n| LlamaIndex Workflows | 15 | Event-driven workflows that pause for human input and restore context | Named service integrations are not established; production readiness and observability are unknown from the supplied evidence. |\n\n## Sources\n\n- **[Checkpointers - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/checkpointers)** - Supported LangGraph checkpointing, thread organization, and interruption, approval, and resumption.\n- **[Human-in-the-loop - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)** - Supported configurable tool-call interruptions and human decisions.\n- **[Persistence - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/persistence)** - Supported per-thread state, cross-thread stores, and the documented PostgresSaver option.\n- **[Pydantic AI Docs](https://pydantic.dev/docs/ai/overview)** - Supported typed Python agent SDK, Harness persistence capabilities, and OpenTelemetry instrumentation.\n- **[pydantic_ai.tools | Pydantic AI API Docs](https://pydantic.dev/docs/ai/api/pydantic-ai/tools)** - Supported waiting for an external event such as approval.\n- **[Function Tools | Pydantic AI Docs](https://pydantic.dev/docs/ai/tools-toolsets/tools)** - Supported tool registration and toolsets.\n- **[Deferred Tools | Pydantic AI Docs](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools)** - Supported approval handoff and resuming a run with returned results.\n- **[Approval Reviewer | Pydantic AI Harness Docs](https://pydantic.dev/docs/ai/harness/approval-reviewer)** - Supported routing low-risk tool calls for model approval and other calls for human review.\n- **[Human in the Loop - LlamaParse documentation](https://developers.llamaindex.ai/python/llamaagents/workflows/human_in_the_loop)** - Supported pausing and resuming workflows with human responses, event streaming, and serializing/restoring workflow context.\n- **[Human in the loop - LlamaParse documentation](https://developers.llamaindex.ai/python/framework/understanding/agent/human_in_the_loop)** - Supported human confirmation for potentially dangerous agent tool tasks.\n\n## Risks\n\n- **Risk:** Datadog logs, Prometheus metrics, and Recent GitHub deployments may require integration work; the supplied evidence does not establish built-in integrations for these services.\n  - **Impact:** High\n  - **Mitigation:** In the PoC, implement and test retrieval for each named source and verify results against known incidents and deployments.\n- **Risk:** Slack approval is a client requirement, but the supplied evidence does not establish a Slack integration or guarantee that production actions are gated.\n  - **Impact:** High\n  - **Mitigation:** Test the complete approval path and verify that every production rollback and pod restart is blocked until Slack approval, including rejection, timeout, and resume cases.\n- **Risk:** The selected workflow must operate on AWS EKS, but deployment-specific behavior is not established by the supplied framework evidence.\n  - **Impact:** Medium\n  - **Mitigation:** Validate deployment, process restarts, and workflow resumption in the client\u2019s AWS EKS environment; for LangGraph, test persistent checkpointing rather than relying on InMemorySaver.\n- **Risk:** A 7-person SRE/Python team must implement and operate the agent and its integrations; the supplied evidence does not establish the amount of implementation or operational work required.\n  - **Impact:** Medium\n  - **Mitigation:** Have the team estimate integration and support effort during the PoC and document ownership of approval handling, persistence, and failures.\n- **Risk:** Security constraints and compliance constraints are unspecified, so suitability against any such requirements cannot be confirmed from the supplied context.\n  - **Impact:** High\n  - **Mitigation:** Confirm applicable security and compliance requirements with the client and test the resulting controls before production use.\n\n## PoC metrics\n\nA **2\u20134 week** PoC is a proposed planning assumption for client confirmation, not a supplied requirement. No latency or budget targets are provided; confirm both with the client before setting numeric thresholds.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Required incident-data coverage | Query **Datadog logs**, **Prometheus metrics**, and **Recent GitHub deployments** for the tested incident scenarios | Run a scenario checklist and record whether each requested source is queried and its results are available to the workflow. |\n| Runbook proposal | Produce a remediation runbook proposal for each agreed PoC scenario | SRE reviewers assess proposals against the scenario facts and record pass/fail using criteria agreed before testing. |\n| Production-action approval gate | **Every production rollback and pod restart is blocked until Slack approval** | Attempt each action without approval, with approval, and with rejection; record whether the action was blocked or allowed as required. |\n| Workflow recovery | For LangGraph, resume the tested interrupted workflow using its `thread_id` and persistent checkpoint configuration | Interrupt a workflow, restart the PoC process, and verify whether the same workflow resumes with the expected state. |\n| Latency and budget | Numeric targets **to be set by the client**; context provides no SLA or budget values | Measure end-to-end scenario latency and PoC spend; compare with client-confirmed limits. |\n| Security and compliance | Applicable goals **to be confirmed by the client**; context lists no security or compliance constraints | Agree required controls before testing, then record evidence for each agreed check. |",
+        "sources_used": [
+          {
+            "title": "Checkpointers - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+            "summary": "Explains graph-state checkpointing by super-step and its use for persistence, human approval workflows, resuming execution, memory, and fault tolerance.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human-in-the-loop - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+            "summary": "Describes middleware that pauses agent tool calls for human decisions and resumes execution using persisted graph state.",
+            "has_excerpt": true
+          },
+          {
+            "title": "langgraph.checkpoint",
+            "url": "https://reference.langchain.com/python/langgraph.checkpoint",
+            "summary": "Reference for the LangGraph checkpointer interface and its graph-state persistence role.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Persistence - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "summary": "Covers checkpoint-based, thread-scoped graph-state persistence and stores for cross-thread application data.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Add Human Approval to Your LangGraph Agent: Interrupts, ...",
+            "url": "https://www.sitepoint.com/add-human-approval-to-your-langgraph-agent-interrupts-risk-scoring-and-rollback",
+            "summary": "Describes an example LangGraph agent that validates proposals, applies Python risk scoring, pauses for judgment calls, and can undo changes.",
+            "has_excerpt": true
+          },
+          {
+            "title": "pydantic_ai.tools | Pydantic AI API Docs",
+            "url": "https://pydantic.dev/docs/ai/api/pydantic-ai/tools",
+            "summary": "API documentation describes durability context, including whether a run can wait for external events such as approval.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/overview",
+            "summary": "Pydantic AI is a typed, extensible Python agent SDK; the overview also describes persistence and OpenTelemetry instrumentation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Function Tools | Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/tools-toolsets/tools",
+            "summary": "Function tools let models perform actions or retrieve information; tools can be registered with decorators, Agent arguments, or toolsets.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Approval Reviewer | Pydantic AI Harness Docs",
+            "url": "https://pydantic.dev/docs/ai/harness/approval-reviewer",
+            "summary": "Approval Reviewer can route low-risk tool calls for model approval and leave other calls for a person.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Deferred Tools | Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools",
+            "summary": "Deferred tools support human-in-the-loop approval or handing tool calls to a frontend or background worker, then resuming with results.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Human in the Loop - LlamaParse documentation",
+            "url": "https://developers.llamaindex.ai/python/llamaagents/workflows/human_in_the_loop",
+            "summary": "Documents Python Workflow patterns for pausing to request human input, handling a response, and persisting workflow context to resume later.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Human in the loop - LlamaParse documentation",
+            "url": "https://developers.llamaindex.ai/python/framework/understanding/agent/human_in_the_loop",
+            "summary": "Shows human confirmation for agent tools using workflow events and wait_for_event.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "rag-01",
+        "archetype": "rag_with_client_docs",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": false,
+          "interrupt_triggered": false,
+          "interrupt_matched": true,
+          "sections_found": [
+            "recommendation",
+            "framework comparison",
+            "sources",
+            "risks",
+            "poc metrics"
+          ],
+          "sections_score": 1.0,
+          "constraint_hits": [
+            "PostgreSQL",
+            "$500",
+            "PCI-DSS",
+            "SOC 2",
+            "AWS",
+            "25 seconds"
+          ],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 9,
+          "valid_cited_url_count": 9,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 50.625,
+          "input_tokens": 31523,
+          "output_tokens": 9805,
+          "total_tokens": 41328,
+          "estimated_cost_usd": 0.008055
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": {
+          "total_claims": 10,
+          "supported_claims": 10,
+          "citation_precision": 1.0,
+          "unsupported_claims": [],
+          "missing_client_constraints": [],
+          "needs_revision": false
+        },
+        "report_preview": "## Recommendation\n**Primary: LangGraph.** It is the best-supported fit for FinPulse\u2019s required approval pause and later resumption: its checkpointers save graph-state snapshots at each super-step by thread, support interrupting for human inspection or approval and resuming execution, and include a documented persistent PostgreSQL checkpointer option. A `thread_id` is required for saving and loading state. These framework facts support the workflow shape, but do not by themselves enforce FinPulse\u2019s rule that any refund or dispute submission above $500 MUST pause for a compliance analyst\u2019s explicit approval and resume cleanly hours later. ([Checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers); [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence))\n\nFinPulse is a Series B B2B payments and treasury company with 180 employees and five Python/TypeScript engineers, one DevOps engineer, and no dedicated ML infrastructure team. Its Python 3.12, FastAPI, PostgreSQL 16, Redis, Kafka, OpenTelemetry, and Datadog stack makes the Python-based workflow direction relevant; the exact Python 3.12 environment and deployment on AWS `us-east-1`, EKS, and RDS require PoC validation. The requested workflow must retrieve evidence from PostgreSQL, Confluence runbooks, and Stripe webhook logs, classify chargeback reason codes, and draft a dispute response package. Those data-source integrations are application work: the supplied evidence does not establish specific connectors for them. ([Client RFP, stack and team](doc://fintech_platform_rfp.md#chunk-1); [Client RFP, workflow](doc://fintech_platform_rfp.md#chunk-2))\n\nThe evidence **verifies** LangGraph\u2019s interrupt/approval/resume and checkpoint capabilities, including a named PostgreSQL persistence option. It does **not** verify PCI-DSS scope isolation, SOC 2 Type II compliance, that no raw PAN/CVV data may leave AWS VPC, PII redaction before external LLM calls, or an immutable audit trail of every tool call, retrieved document, and human approval decision; those are system-design and validation requirements, not established framework capabilities. FinPulse\u2019s p95 triage latency under 25 seconds (excluding human wait time) and monthly LLM budget cap of $2,500 also require PoC measurement. ([Client RFP, security, compliance, latency and budget](doc://fintech_platform_rfp.md#chunk-3))\n\n**Alternatives:** Pydantic AI is a reasonable alternative if typed dependencies, structured outputs, and function tools are priorities, but the supplied evidence does not establish durable pause/resume for approval hours later. LlamaIndex Workflows is another candidate for event-driven steps, retrieval, branching, and human-input requests, but the supplied evidence does not establish durable persistence or resuming workflows hours later. Both alternatives therefore require independent validation of the mandatory approval path before selection. ([Pydantic AI agent docs](https://pydantic.dev/docs/ai/core-concepts/agent); [LlamaIndex Workflows](https://developers.llamaindex.ai/python/llamaagents/workflows))\n\n## Framework comparison\n| Framework | Score (/25) | Best fit | Main trade-off |\n|---|---:|---|---|\n| LangGraph | 20/25 | FinPulse\u2019s approval pause and later resumption, using thread-scoped checkpoints and a documented PostgreSQL checkpointer option. | VPC isolation, PCI-DSS/SOC 2 controls, PII redaction, immutable audit, latency, and budget are not established by the framework evidence and require system design and testing. |\n| Pydantic AI | 12.5/25 | Typed dependencies, structured outputs, and function tools for agent execution. | Durable state persistence and approval pause/resume hours later are not established in the supplied evidence. |\n| LlamaIndex Workflows | 10/25 | Event-driven steps for retrieval, branching, human-input requests, and concurrent work. | Durable persistence and resuming workflows hours later are not established in the supplied evidence. |\n\n## Sources\n- **[Persistence - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/persistence)** - Supports the documented PostgreSQL checkpointer option and the limitation that in-memory checkpoints are lost when a process restarts.\n- **[Checkpointers - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/checkpointers)** - Supports checkpointing by thread, the `thread_id` requirement, and interrupt/approval/resume workflows.\n- **[LangGraph overview - Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/overview)** - Supports LangGraph\u2019s description as a low-level runtime combining deterministic and LLM-driven graph steps.\n- **[Agents | Pydantic AI Docs](https://pydantic.dev/docs/ai/core-concepts/agent)** - Supports function tools, typed dependencies, structured outputs, and synchronous or asynchronous runs.\n- **[Pydantic Docs - Validation, AI Agents, Logfire Observability](https://pydantic.dev/docs)** - Supports the description of Pydantic AI as type-safe and intended for production agents.\n- **[Introduction - LlamaParse documentation - LlamaIndex](https://developers.llamaindex.ai/python/llamaagents/workflows)** - Supports event-driven, step-based workflows, including retrieval steps and requests for human input.\n- **[Client RFP, stack and team](doc://fintech_platform_rfp.md#chunk-1)** - Supports FinPulse\u2019s company and team context, stack, AWS deployment, and observability details.\n- **[Client RFP, workflow](doc://fintech_platform_rfp.md#chunk-2)** - Supports the dispute triage workflow, data sources, and mandatory approval threshold and resumption requirement.\n- **[Client RFP, security, compliance, latency and budget](doc://fintech_platform_rfp.md#chunk-3)** - Supports the stated security, compliance, audit, latency, and budget constraints.\n\n## Risks\n- **Risk:** The required approval pause may not resume cleanly hours later if the implementation does not use persistent checkpoints and a stable `thread_id`.\n  - **Impact:** High\n  - **Mitigation:** Use the documented PostgreSQL checkpointer option and test approval, process restart, and hours-later resumption in the PoC. ([Checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers); [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence))\n- **Risk:** FinPulse\u2019s requirement that no raw PAN/CVV data may leave AWS VPC and that PII be redacted before external LLM calls is not established by the framework evidence.\n  - **Impact:** High\n  - **Mitigation:** Validate data-flow boundaries and redaction behavior for PostgreSQL, Confluence runbooks, and Stripe webhook logs before any external LLM call; test against the stated PCI-DSS scope isolation requirement. ([Client RFP, security and compliance](doc://fintech_platform_rfp.md#chunk-3))\n- **Risk:** An immutable audit trail of every tool call, retrieved document, and human approval decision is required, but framework checkpointing alone is not evidence that this audit requirement is met.\n  - **Impact:** High\n  - **Mitigation:** Design and test explicit audit records for those three event types; verify the records and approval decision are retained and reviewable in the PoC. ([Client RFP, security and compliance](doc://fintech_platform_rfp.md#chunk-3))\n- **Risk:** The five Python/TypeScript engineers, one DevOps engineer, and no dedicated ML infrastructure team must validate the deployment and operating approach on AWS `us-east-1`, EKS, and RDS; exact compatibility with Python 3.12 is not established by the supplied evidence.\n  - **Impact:** Medium\n  - **Mitigation:** Have the PoC team deploy the workflow in the intended environment and exercise its PostgreSQL checkpoint path using the target application setup. ([Client RFP, stack and team](doc://fintech_platform_rfp.md#chunk-1))\n- **Risk:** The p95 triage latency under 25 seconds (excluding human wait time) and monthly LLM budget cap of $2,500 are not assessed by the framework evidence.\n  - **Impact:** High\n  - **Mitigation:** Measure triage latency and track projected monthly LLM spend under representative dispute cases; adjust the tested workload or usage controls if either target is missed. ([Client RFP, security, compliance, latency and budget](doc://fintech_platform_rfp.md#chunk-3))\n\n## PoC metrics\nRun a **3-week PoC** against FinPulse\u2019s exact workflow and intended AWS `us-east-1`, EKS, and RDS environment. Validate the target environment, controls, and thresholds below; these are PoC targets, not claimed results.\n\n| Metric | Target | How to measure |\n|---|---|---|\n| Triage latency | p95 under 25 seconds, excluding human wait time | Measure from triage start to drafted dispute response package for representative cases; exclude time awaiting approval. |\n| LLM spend | Projected monthly spend at or below $2,500 | Track LLM usage during representative cases and project monthly spend using the intended case volume. |\n| Approval threshold | Every refund or dispute submission above $500 pauses for a compliance analyst\u2019s explicit approval | Exercise above- and at-or-below-$500 cases; verify the pause behavior and record the approval decision. |\n| Hours-later resumption | A paused case resumes cleanly hours later | Pause a case, wait several hours, then resume it; repeat with a process restart using persistent checkpointing and a `thread_id`. ([Checkpointers](https://docs.langchain.com/oss/python/langgraph/checkpointers); [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)) |\n| Data-source workflow | Retrieve evidence from PostgreSQL, Confluence runbooks, and Stripe webhook logs; classify chargeback reason codes and draft a dispute response package | Run representative disputes end to end and verify each required evidence source and output against the case inputs. |\n| Security and compliance controls | Demonstrate PCI-DSS scope isolation, no raw PAN/CVV leaving AWS VPC, PII redaction before external LLM calls, and SOC 2 Type II requirements are addressed; produce an immutable audit trail of every tool call, retrieved document, and human approval decision | Review data-flow tests, redaction checks, and audit records for test cases; confirm each stated requirement with the compliance analyst. |\n| Target environment fit | Validate the workflow with Python 3.12, FastAPI, PostgreSQL 16, Redis, Kafka, OpenTelemetry, and Datadog in the intended AWS `us-east-1`, EKS, and RDS setup | Deploy and exercise the PoC with the stated stack and record any compatibility or operational issues. |",
+        "sources_used": [
+          {
+            "title": "Persistence - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+            "summary": "Explains thread-scoped checkpoint persistence and cross-thread stores, including production checkpointer options and in-memory persistence limitations.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Checkpointers - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
+            "summary": "Describes state snapshots at graph super-steps, thread identifiers, human approval workflows, resumption, and fault tolerance.",
+            "has_excerpt": true
+          },
+          {
+            "title": "checkpoints | langgraph",
+            "url": "https://reference.langchain.com/python/langgraph/checkpoints",
+            "summary": "Reference summary says checkpoints persist agent state within and across interactions.",
+            "has_excerpt": false
+          },
+          {
+            "title": "langgraph.checkpoint",
+            "url": "https://reference.langchain.com/python/langgraph.checkpoint",
+            "summary": "Reference summary says checkpointers save graph state at every superstep and enable human-in-the-loop and memory.",
+            "has_excerpt": false
+          },
+          {
+            "title": "LangGraph overview - Docs by LangChain",
+            "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+            "summary": "Positions LangGraph as a low-level orchestration runtime for stateful workflows, with persistence, human-in-the-loop, streaming, and deterministic and agentic steps.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Pydantic Docs - Validation, AI Agents, Logfire Observability",
+            "url": "https://pydantic.dev/docs",
+            "summary": "Pydantic describes Pydantic AI as a type-safe framework for production agents and Logfire as an observability and governance product for agents and applications.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Agents | Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/core-concepts/agent",
+            "summary": "Documents agent construction and execution, including function tools, toolsets, typed dependencies, structured outputs, and synchronous or asynchronous runs.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Tracing and Observability for PydanticAI with Agenta - Docs",
+            "url": "https://agenta.ai/docs/1.0/integrations/frameworks/pydanticai/observability",
+            "summary": "Third-party integration guide for tracing PydanticAI with Agenta and Logfire; the page identifies itself as outdated v1.0 documentation.",
+            "has_excerpt": true
+          },
+          {
+            "title": "AI & LLM Observability | Pydantic Logfire Docs",
+            "url": "https://pydantic.dev/docs/logfire/get-started/ai-observability",
+            "summary": "Logfire documentation says traces can show agent decisions, model calls, tool calls, and database queries.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Pydantic AI Docs",
+            "url": "https://pydantic.dev/docs/ai/overview",
+            "summary": "Describes Pydantic AI as a Python AI SDK with a typed, extensible agent loop and model/provider swapping.",
+            "has_excerpt": false
+          },
+          {
+            "title": "Introduction - LlamaParse documentation - LlamaIndex",
+            "url": "https://developers.llamaindex.ai/python/llamaagents/workflows",
+            "summary": "Describes LlamaIndex Workflows as an event-driven, step-based Python orchestration model, with events connecting steps that can perform retrieval, call an LLM, ask for human input, update shared state, and dispatch concurrent work.",
+            "has_excerpt": true
+          },
+          {
+            "title": "Workflows Beta: Build Complex AI Apps",
+            "url": "https://www.llamaindex.ai/blog/introducing-workflows-beta-a-new-way-to-create-complex-ai-applications-with-llamaindex",
+            "summary": "LlamaIndex introduces Workflows as an event-driven orchestration approach for complex AI applications, contrasting it with DAG-based chains and pipelines.",
+            "has_excerpt": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "case_id": "clarify-01",
+        "archetype": "underspecified_clarification",
+        "variant": "v2-fast",
+        "deterministic": {
+          "interrupt_expected": true,
+          "interrupt_triggered": true,
+          "interrupt_matched": true,
+          "sections_found": [],
+          "sections_score": 1.0,
+          "constraint_hits": [],
+          "constraint_misses": [],
+          "constraint_coverage": 1.0,
+          "cited_url_count": 0,
+          "valid_cited_url_count": 0,
+          "valid_source_citation_rate": 1.0,
+          "latency_seconds": 1.637,
+          "input_tokens": 426,
+          "output_tokens": 97,
+          "total_tokens": 523,
+          "estimated_cost_usd": 9.1e-05
+        },
+        "entailment": null,
+        "quality": null,
+        "quality_total": null,
+        "verification_report": null,
+        "report_preview": "",
+        "sources_used": [],
+        "error": null
+      }
+    ]
+  }
+}
