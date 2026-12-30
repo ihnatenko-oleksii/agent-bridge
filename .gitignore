@@ -22,6 +22,7 @@ __pycache__/
 # Runtime / local data (when you add persistence)
 *.sqlite
 *.sqlite3
+.cache/
 .chroma/
 # Coverage
 .coverage

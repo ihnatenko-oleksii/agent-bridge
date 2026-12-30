@@ -71,7 +71,7 @@ def normalize_search_results(results: Any, *, limit: int) -> list[dict[str, Any]
                 summary=_clean_text(item.get("snippet"), default=""),
                 source_type=source_type,
                 reliability=reliability,
-            ).model_dump()
+            ).model_dump(exclude={"content_excerpt"})
         )
     return sources
 

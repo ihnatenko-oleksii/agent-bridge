@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import operator
 from typing import Annotated, Any, Literal
 
 from langgraph.graph.message import add_messages
@@ -12,6 +13,7 @@ class SourceItem(BaseModel):
     title: str = "Untitled"
     url: str = ""
     summary: str = ""
+    content_excerpt: str = ""
     source_type: Literal[
         "official_docs",
         "github",
@@ -64,20 +66,47 @@ class FrameworkComparison(BaseModel):
     confidence: Literal["high", "medium", "low"] = "medium"
 
 
+class ResearchPlanResult(BaseModel):
+    queries: list[str] = Field(
+        default_factory=list,
+        description="2 to 3 focused web search queries targeting official docs, GitHub repos, or benchmarks.",
+    )
+
+
+class ClaimVerificationItem(BaseModel):
+    claim: str
+    source_url: str
+    supported: bool
+    reason: str = ""
+
+
+class VerificationResult(BaseModel):
+    claims_checked: list[ClaimVerificationItem] = Field(default_factory=list)
+    unsupported_claims: list[str] = Field(default_factory=list)
+    missing_client_constraints: list[str] = Field(default_factory=list)
+    revision_instructions: str = ""
+
+
 class AgentBridgeState(BaseModel):
     messages: Annotated[list, add_messages] = Field(default_factory=list)
     user_question: str | None = None
     platform_description: str | None = None
     uploaded_document_ids: list[str] = Field(default_factory=list)
+    client_doc_excerpts: list[dict[str, Any]] = Field(default_factory=list)
     input_check_passed: bool = False
     missing_items: list[str] = Field(default_factory=list)
     clarification_questions: list[str] = Field(default_factory=list)
     client_context: dict[str, Any] | None = None
     research_queries: list[str] = Field(default_factory=list)
+    worker_sources: Annotated[list[dict[str, Any]], operator.add] = Field(default_factory=list)
+    worker_facts: Annotated[list[dict[str, Any]], operator.add] = Field(default_factory=list)
     research_sources: list[dict[str, Any]] = Field(default_factory=list)
     raw_framework_facts: list[dict[str, Any]] = Field(default_factory=list)
     framework_profiles: list[dict[str, Any]] = Field(default_factory=list)
     framework_comparison: dict[str, Any] | None = None
+    verification_report: dict[str, Any] | None = None
+    verification_feedback: str | None = None
+    revision_count: int = 0
     final_recommendation: str | None = None
     final_answer: str | None = None
 
