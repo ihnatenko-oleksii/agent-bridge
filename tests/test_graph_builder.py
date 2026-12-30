@@ -1,3 +1,4 @@
+import pytest
 from langchain_core.messages import AIMessage
 
 from agentbridge.graph.builder import build_graph
@@ -77,3 +78,25 @@ def test_framework_research_bounds_and_sanitizes_tool_calls():
 def test_build_graph_compiles_with_fake_dependencies():
     graph = build_graph(llm=FakeLLM(), search_tool=build_search_tool(search_client=None))
     assert graph is not None
+
+
+def test_build_graph_compiles_v1():
+    graph = build_graph(llm=FakeLLM(), version="v1")
+    nodes = set(graph.get_graph().nodes)
+    assert "research_tools" in nodes
+    assert "doc_ingest" not in nodes
+    assert "claim_verifier" not in nodes
+
+
+def test_build_graph_compiles_v2():
+    graph = build_graph(llm=FakeLLM(), version="v2")
+    nodes = set(graph.get_graph().nodes)
+    assert "doc_ingest" in nodes
+    assert "research_planner" in nodes
+    assert "claim_verifier" in nodes
+    assert "research_tools" not in nodes
+
+
+def test_build_graph_rejects_invalid_version():
+    with pytest.raises(ValueError, match="Unsupported graph version"):
+        build_graph(llm=FakeLLM(), version="v3")
